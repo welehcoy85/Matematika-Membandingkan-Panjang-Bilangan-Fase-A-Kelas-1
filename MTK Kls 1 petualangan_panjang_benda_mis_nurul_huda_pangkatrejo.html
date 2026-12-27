@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membandingkan Panjang Benda - Matematika Kelas 1 MI (Fase A)</title>
+  <!-- Memuat Tailwind CSS untuk tata letak responsif dan gaya modern -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Memuat Google Fonts yang sangat ramah dibaca anak Kelas 1 SD -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Pengaturan tipografi ramah anak dengan fallback Inter */
+    body {
+      font-family: 'Nunito', 'Inter', sans-serif;
+      background-color: #FFFBF2;
+      color: #2D3748;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    /* Gaya tombol 3D lembut yang menyenangkan disentuh di tablet/ponsel */
+    .btn-playful {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+    }
+    .btn-playful:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.16);
+    }
+    .btn-playful:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    /* Slider khusus yang besar dan mudah digeser jari anak */
+    input[type="range"].kid-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"].kid-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].kid-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].kid-slider::-moz-range-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    /* Animasi transisi halus antar bagian */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animasi bergetar halus saat jawaban perlu dicoba lagi */
+    .shake-gentle {
+      animation: shakeGentle 0.4s ease-in-out;
+    }
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Animasi melompat ceria saat berhasil */
+    .pop-celebrate {
+      animation: popCelebrate 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+    @keyframes popCelebrate {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    /* Garis latar buku kotak-kotak lembut pada area eksperimen */
+    .grid-mat {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Gaya kertas tempel (Post-it) refleksi */
+    .postit-note {
+      box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+    }
+    .postit-note:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    /* ==================== PENGATURAN 2 MODE TAMPILAN (LANSKAP 16:9 & POTRET 9:16) ==================== */
+    body.viewport-stage {
+      background: radial-gradient(circle at top, #FEF3C7 0%, #FFFBEB 45%, #E0F2FE 100%);
+      padding: 0.75rem;
+    }
+
+    #app-shell {
+      width: 100%;
+      margin: 0 auto;
+      background-color: #FFFBF2;
+      border-radius: 1.5rem;
+      border: 3px solid #FDE68A;
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: width 0.3s ease, max-width 0.3s ease, height 0.3s ease, border-radius 0.3s ease;
+      position: relative;
+    }
+
+    /* Mode Lanskap 16:9 (ideal untuk Proyektor / Laptop / Tablet Mendatar) */
+    body.mode-landscape #app-shell {
+      max-width: 1200px;
+      width: min(96vw, 1200px);
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 4.75rem);
+      min-height: 520px;
+    }
+
+    /* Mode Potret 9:16 (ideal untuk Ponsel / Tablet Tegak) */
+    body.mode-portrait #app-shell {
+      width: min(94vw, 430px);
+      aspect-ratio: 9 / 16;
+      max-height: calc(100vh - 4.75rem);
+      min-height: 600px;
+      border-radius: 2rem;
+      border-width: 5px;
+      border-color: #334155;
+    }
+
+    /* Penyesuaian tata letak otomatis saat Mode Potret 9:16 aktif (termasuk di layar desktop) */
+    body.mode-portrait #app-shell .grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    body.mode-portrait #app-shell .grid > * {
+      grid-column: span 1 / span 1 !important;
+    }
+    body.mode-portrait #app-shell .story-bikes-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    body.mode-portrait #app-shell .q1-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    body.mode-portrait #app-shell .story-stage-flex {
+      flex-direction: column !important;
+    }
+    body.mode-portrait #app-shell #story-bubble {
+      width: 100% !important;
+    }
+    body.mode-portrait #app-shell h1 {
+      font-size: 1.75rem !important;
+      line-height: 1.2 !important;
+    }
+    body.mode-portrait #app-shell h2 {
+      font-size: 1.25rem !important;
+    }
+    body.mode-portrait #app-shell .hero-card {
+      padding: 1.25rem !important;
+    }
+    body.mode-portrait #app-shell main {
+      padding: 1rem 0.85rem !important;
+    }
+
+    /* Responsif aman untuk layar ponsel sangat kecil */
+    @media (max-width: 640px) {
+      body.viewport-stage {
+        padding: 0.4rem;
+      }
+      body.mode-landscape #app-shell {
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: calc(100vh - 5rem);
+      }
+      body.mode-portrait #app-shell {
+        width: 100%;
+        max-width: 430px;
+        border-width: 3px;
+        border-radius: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col viewport-stage mode-landscape">
+
+  <!-- ==================== BILAH PILIHAN MODE TAMPILAN (LANSKAP 16:9 & POTRET 9:16) ==================== -->
+  <div class="w-full max-w-5xl mx-auto mb-2.5 flex flex-wrap items-center justify-between gap-2 px-2">
+    <div class="text-xs font-extrabold text-slate-600 flex items-center gap-1.5">
+      <span>🖼️</span>
+      <span>Mode Tampilan Layar:</span>
+      <span id="viewport-status-pill" class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">Lanskap 16:9</span>
+    </div>
+    <div class="inline-flex items-center bg-white/95 p-1 rounded-2xl border-2 border-amber-200 shadow-sm gap-1" role="group" aria-label="Pilih rasio tampilan layar">
+      <button id="btn-mode-landscape" onclick="setDisplayMode('landscape')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-amber-500 text-white shadow-sm">
+        <span>🖥️</span>
+        <span>Lanskap 16:9</span>
+      </button>
+      <button id="btn-mode-portrait" onclick="setDisplayMode('portrait')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-slate-600 hover:bg-amber-50">
+        <span>📱</span>
+        <span>Potret 9:16</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== BINGKAI UTAMA APLIKASI (MENGIKUTI RASIO 16:9 / 9:16) ==================== -->
+  <div id="app-shell">
+
+  <!-- ==================== HEADER NAVIGASI ATAS ==================== -->
+  <header id="top-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-amber-200 shadow-sm hidden">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Tombol kembali ke beranda -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2 text-left rounded-xl px-2.5 py-1.5 hover:bg-amber-50 transition" aria-label="Kembali ke halaman awal">
+        <span class="w-9 h-9 rounded-xl bg-amber-400 text-white flex items-center justify-center font-display text-lg shadow-sm">📏</span>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-slate-800 text-sm sm:text-base">Panjang Benda</div>
+          <div class="text-xs text-slate-500">Matematika • Kelas 1 (Fase A)</div>
+        </div>
+      </button>
+
+      <!-- Kontrol Suara & Petunjuk -->
+      <div class="flex items-center gap-2">
+        <button id="btn-sound" onclick="toggleSound()" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs sm:text-sm flex items-center gap-1.5 border border-sky-200 transition" aria-label="Aktifkan atau matikan efek suara">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden sm:inline" id="sound-label">Suara Aktif</span>
+        </button>
+        <button onclick="toggleHelpModal(true)" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm flex items-center gap-1.5 border border-amber-200 transition" aria-label="Buka petunjuk penggunaan">
+          <span>❓</span>
+          <span>Petunjuk</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bilah Tab Alur Pembelajaran -->
+    <nav class="max-w-5xl mx-auto px-3 sm:px-5 pb-2.5 overflow-x-auto" aria-label="Navigasi tahapan belajar">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-max">
+        <button onclick="navigateTo('lab')" data-nav="lab" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>1.</span> <span>🔬 Lab Bandingkan</span>
+        </button>
+        <button onclick="navigateTo('game')" data-nav="game" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>2.</span> <span>✏️ Main Pensil</span>
+        </button>
+        <button onclick="navigateTo('story')" data-nav="story" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>3.</span> <span>🚲 Cerita Kring!</span>
+        </button>
+        <button onclick="navigateTo('quiz')" data-nav="quiz" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>4.</span> <span>⭐ Tantangan</span>
+        </button>
+        <button onclick="navigateTo('reflect')" data-nav="reflect" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>5.</span> <span>📝 Refleksi</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 py-5 sm:py-7">
+
+    <!-- ==================== HALAMAN 0: BERANDA / LANDING ==================== -->
+    <section id="view-home" class="fade-in space-y-6">
+      <div class="hero-card bg-gradient-to-br from-amber-100 via-yellow-50 to-sky-100 rounded-3xl p-6 sm:p-10 border-2 border-amber-200 shadow-lg relative overflow-hidden">
+        <!-- Dekorasi lembut -->
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-amber-300/20 rounded-full pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-10 w-44 h-44 bg-sky-300/20 rounded-full pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex flex-wrap items-center gap-2 bg-white/90 px-3.5 py-1.5 rounded-full border border-amber-300 text-xs sm:text-sm font-extrabold text-amber-800 shadow-sm">
+              <span>📘 Matematika</span>
+              <span>•</span>
+              <span>Kelas 1 MI</span>
+              <span>•</span>
+              <span>Fase A</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-800 leading-tight">
+              Membandingkan <span class="text-amber-600">Panjang Benda</span> Secara Langsung
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+              Halo, anak hebat! Yuk belajar membandingkan benda mana yang <strong>lebih panjang</strong>, <strong>lebih pendek</strong>, atau <strong>sama panjang</strong> tanpa alat ukur!
+            </p>
+
+            <!-- Kartu Identitas Pembelajaran (Wajib menampilkan Nama Guru & Nama Sekolah) -->
+            <div class="bg-white/95 rounded-2xl p-4 border-2 border-sky-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl shrink-0">👨‍🏫</div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wide text-slate-400">Guru / Penyusun</div>
+                  <div class="font-extrabold text-slate-800 text-base">Khoirul Anam</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">🏫</div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wide text-slate-400">Satuan Pendidikan</div>
+                  <div class="font-extrabold text-slate-800 text-base">MIS Nurul Huda Pangkatrejo</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tombol Mulai Belajar -->
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button onclick="startLearning()" class="btn-playful px-7 py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-lg sm:text-xl flex items-center gap-2.5">
+                <span>🚀 Mulai Belajar!</span>
+              </button>
+              <button onclick="toggleHelpModal(true)" class="px-5 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm sm:text-base border-2 border-slate-200 transition">
+                📖 Cara Menggunakan
+              </button>
+            </div>
+          </div>
+
+          <!-- Ilustrasi SVG Ramah Anak: Pensil Hijau & Merah + Ibu Beruang -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="bg-white/90 rounded-3xl p-5 border-2 border-amber-200 shadow-md w-full max-w-sm">
+              <svg viewBox="0 0 320 230" class="w-full h-auto" role="img" aria-label="Ilustrasi pensil hijau pendek, pensil merah panjang, dan sepeda ceria">
+                <!-- Garis awal -->
+                <line x1="36" y1="20" x2="36" y2="145" stroke="#EF4444" stroke-width="4" stroke-dasharray="6 5" />
+                <text x="16" y="160" font-size="11" font-weight="800" fill="#EF4444">Garis Awal</text>
+
+                <!-- Pensil Hijau (Lebih Pendek) -->
+                <g transform="translate(36, 35)">
+                  <rect x="0" y="0" width="12" height="26" rx="4" fill="#F472B6" />
+                  <rect x="10" y="0" width="8" height="26" fill="#CBD5E1" />
+                  <rect x="18" y="0" width="115" height="26" fill="#16A34A" />
+                  <rect x="18" y="6" width="115" height="6" fill="#22C55E" />
+                  <polygon points="133,0 162,13 133,26" fill="#FDE68A" />
+                  <polygon points="152,8 162,13 152,18" fill="#1E293B" />
+                  <text x="24" y="17" font-size="11" font-weight="800" fill="#FFFFFF">Lebih Pendek</text>
+                </g>
+
+                <!-- Pensil Merah (Lebih Panjang) -->
+                <g transform="translate(36, 88)">
+                  <rect x="0" y="0" width="12" height="26" rx="4" fill="#F472B6" />
+                  <rect x="10" y="0" width="8" height="26" fill="#CBD5E1" />
+                  <rect x="18" y="0" width="210" height="26" fill="#DC2626" />
+                  <rect x="18" y="6" width="210" height="6" fill="#EF4444" />
+                  <polygon points="228,0 258,13 228,26" fill="#FDE68A" />
+                  <polygon points="248,8 258,13 248,18" fill="#1E293B" />
+                  <text x="24" y="17" font-size="11" font-weight="800" fill="#FFFFFF">Lebih Panjang</text>
+                </g>
+
+                <!-- Sepeda Kring-Kring di bawah -->
+                <g transform="translate(95, 162)">
+                  <circle cx="25" cy="40" r="18" fill="none" stroke="#475569" stroke-width="5" />
+                  <circle cx="25" cy="40" r="4" fill="#F59E0B" />
+                  <circle cx="105" cy="40" r="18" fill="none" stroke="#475569" stroke-width="5" />
+                  <circle cx="105" cy="40" r="4" fill="#F59E0B" />
+                  <path d="M25 40 L55 18 L92 18 L105 40 M55 18 L60 40 L25 40" fill="none" stroke="#EA580C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M46 14 L63 14" stroke="#1E293B" stroke-width="5" stroke-linecap="round" />
+                  <path d="M92 18 L90 6 L102 6" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round" />
+                  <text x="132" y="34" font-size="14" font-weight="800" fill="#EA580C">Kring! 🚲</text>
+                </g>
+              </svg>
+              <p class="text-center text-xs text-slate-500 mt-2 font-semibold">
+                Sejajarkan ujung benda di garis awal agar mudah dibandingkan!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Tujuan Pembelajaran & Peta Aktivitas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2 text-emerald-700 font-display font-bold text-lg">
+            <span>🎯</span> <span>Tujuan Pembelajaran</span>
+          </div>
+          <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+            Murid dapat <strong>membandingkan panjang benda secara langsung</strong> (tanpa alat ukur) dan <strong>mengurutkan benda</strong> dari yang paling panjang ke paling pendek atau sebaliknya.
+          </p>
+          <div class="bg-emerald-50 rounded-2xl p-3 text-xs sm:text-sm text-emerald-800 font-semibold">
+            💡 Pemahaman Bermakna: Kita bisa memperkirakan benda lebih panjang, lebih pendek, atau sama panjang tanpa penggaris dalam kehidupan sehari-hari.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2 text-sky-700 font-display font-bold text-lg">
+            <span>🗺️</span> <span>5 Langkah Belajar Seru</span>
+          </div>
+          <ul class="space-y-1.5 text-sm text-slate-700 font-semibold">
+            <li class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-bold">1</span> <span><strong>Lab Bandingkan:</strong> Ubah panjang benda, sejajarkan ujung & ikat pita kado.</span></li>
+            <li class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">2</span> <span><strong>Main Pensil:</strong> Permainan "Kumpulkan Pensilnya" seperti di kelas.</span></li>
+            <li class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-100 text-orange-800 flex items-center justify-center text-xs font-bold">3</span> <span><strong>Cerita Kring! Kring!:</strong> Bantu Ibu Beruang cari sepeda yang pas.</span></li>
+            <li class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center text-xs font-bold">4</span> <span><strong>Tantangan:</strong> Latihan membandingkan & mengurutkan benda.</span></li>
+            <li class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-pink-100 text-pink-800 flex items-center justify-center text-xs font-bold">5</span> <span><strong>Refleksi:</strong> Tempel kertas Post-it perasaanmu di papan kelas!</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 1: LAB BANDINGKAN (EKSPLORASI SEBAB-AKIBAT) ==================== -->
+    <section id="view-lab" class="hidden fade-in space-y-6">
+      <!-- Bagian A: Pertanyaan Pemantik (Asesmen Awal Modul) -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-amber-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">💡 AYO AMATI (PERTANYAAN PEMANTIK)</span>
+          <span class="text-xs font-bold text-slate-400">Langkah 1 dari 5</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-800 mb-2">
+          Perhatikan dua pensil ini! Apa saja perbedaannya?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mb-4">
+          Coba amati baik-baik pensil hijau dan pensil merah berikut, lalu pilih jawaban yang menurutmu tepat!
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <!-- Visual 2 Pensil sesuai halaman 5 Modul Ajar -->
+          <div class="md:col-span-6 bg-slate-50 rounded-2xl p-4 border border-slate-200 flex justify-center">
+            <svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-auto" role="img" aria-label="Dua pensil berdiri sejajar: pensil hijau lebih pendek dan pensil merah lebih panjang">
+              <!-- Garis dasar sejajar di bawah -->
+              <line x1="25" y1="168" x2="235" y2="168" stroke="#94A3B8" stroke-width="3" stroke-dasharray="5 5" />
+              <text x="130" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">Ujung bawah sejajar</text>
+
+              <!-- Pensil Hijau (pendek) -->
+              <g transform="translate(65, 58)">
+                <polygon points="12,0 0,24 24,24" fill="#FDE68A" />
+                <polygon points="12,0 8,8 16,8" fill="#1E293B" />
+                <rect x="0" y="24" width="24" height="86" rx="2" fill="#15803D" />
+                <rect x="6" y="24" width="6" height="86" fill="#22C55E" />
+              </g>
+
+              <!-- Pensil Merah (panjang) -->
+              <g transform="translate(155, 16)">
+                <polygon points="12,0 0,24 24,24" fill="#FDE68A" />
+                <polygon points="12,0 8,8 16,8" fill="#1E293B" />
+                <rect x="0" y="24" width="24" height="128" rx="2" fill="#DC2626" />
+                <rect x="6" y="24" width="6" height="128" fill="#F87171" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Pilihan Jawaban Pemantik -->
+          <div class="md:col-span-6 space-y-2.5">
+            <button onclick="checkStarter('warna_panjang')" class="w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 hover:bg-amber-50 font-bold text-slate-700 transition flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">A</span>
+              <span>Berbeda <strong>warna</strong> dan berbeda <strong>panjangnya</strong> (merah lebih panjang)</span>
+            </button>
+            <button onclick="checkStarter('warna_saja')" class="w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 hover:bg-amber-50 font-bold text-slate-700 transition flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center shrink-0">B</span>
+              <span>Hanya berbeda <strong>warnanya</strong> saja (hijau dan merah)</span>
+            </button>
+            <button onclick="checkStarter('sama')" class="w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 hover:bg-amber-50 font-bold text-slate-700 transition flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">C</span>
+              <span>Kedua pensil itu panjangnya sama persis</span>
+            </button>
+
+            <div id="starter-feedback" class="hidden rounded-2xl p-3.5 text-sm font-bold"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian B: Laboratorium Eksplorasi Interaktif (Ubah Panjang & Sejajarkan Ujung) -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-sky-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">🔬 LABORATORIUM EKSPLORASI</span>
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-800 mt-1">
+              Mengapa Ujung Benda Harus Sejajar?
+            </h2>
+          </div>
+          <!-- Pemilih Jenis Benda -->
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setLabObject('pencil')" data-lab-obj="pencil" class="lab-obj-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2">✏️ Pensil</button>
+            <button onclick="setLabObject('ribbon')" data-lab-obj="ribbon" class="lab-obj-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2">🎀 Pita</button>
+            <button onclick="setLabObject('ruler')" data-lab-obj="ruler" class="lab-obj-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2">📏 Penggaris</button>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-600">
+          Coba ubah panjang <strong>Benda A</strong> dan <strong>Benda B</strong>, lalu geser posisi Benda B! Amati apa yang terjadi jika ujung kirinya <em>tidak sejajar</em> di garis merah.
+        </p>
+
+        <!-- Area Visualisasi Perbandingan Langsung -->
+        <div class="grid-mat rounded-2xl border-2 border-slate-200 p-4 sm:p-5 relative overflow-hidden">
+          <!-- Garis Start Merah -->
+          <div class="flex items-center justify-between text-xs font-extrabold text-red-500 mb-2">
+            <span>🚩 GARIS AWAL (SEJAJARKAN DI SINI)</span>
+            <span id="lab-align-badge" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">✅ Sudah Sejajar</span>
+          </div>
+
+          <div class="relative py-3 space-y-6">
+            <!-- Garis vertikal merah -->
+            <div class="absolute top-0 bottom-0 left-2 sm:left-3 w-1 bg-red-400 rounded-full opacity-80 pointer-events-none"></div>
+
+            <!-- Baris Benda A -->
+            <div class="pl-3 sm:pl-4">
+              <div class="text-xs font-extrabold text-sky-700 mb-1">Benda A (Biru)</div>
+              <div class="w-full relative h-12 flex items-center">
+                <div id="lab-item-a" class="transition-all duration-200 h-11 flex items-center" style="width: 55%;"></div>
+              </div>
+            </div>
+
+            <!-- Baris Benda B (bisa digeser posisinya) -->
+            <div class="pl-3 sm:pl-4">
+              <div class="text-xs font-extrabold text-orange-700 mb-1">Benda B (Oranye)</div>
+              <div class="w-full relative h-12 flex items-center">
+                <div id="lab-item-b-wrap" class="transition-all duration-200 h-11 flex items-center" style="margin-left: 20%; width: 45%;">
+                  <div id="lab-item-b" class="w-full h-full flex items-center"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Penjelasan Hasil Otomatis -->
+          <div id="lab-result-box" class="mt-3 rounded-2xl p-4 border-2 transition-all">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+
+        <!-- Panel Kontrol Variabel Murid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Kontrol Panjang A -->
+          <div class="bg-sky-50 rounded-2xl p-4 border border-sky-200 space-y-2">
+            <label for="slider-len-a" class="block text-sm font-extrabold text-sky-800">
+              1. Atur Panjang Benda A
+            </label>
+            <input id="slider-len-a" type="range" min="25" max="85" value="60" oninput="updateLab()" class="kid-slider w-full" />
+            <div class="flex justify-between text-xs font-bold text-sky-700">
+              <span>Pendek</span>
+              <span>Sedang</span>
+              <span>Panjang</span>
+            </div>
+          </div>
+
+          <!-- Kontrol Panjang B -->
+          <div class="bg-orange-50 rounded-2xl p-4 border border-orange-200 space-y-2">
+            <label for="slider-len-b" class="block text-sm font-extrabold text-orange-800">
+              2. Atur Panjang Benda B
+            </label>
+            <input id="slider-len-b" type="range" min="25" max="85" value="45" oninput="updateLab()" class="kid-slider w-full" />
+            <div class="flex justify-between text-xs font-bold text-orange-700">
+              <span>Pendek</span>
+              <span>Sedang</span>
+              <span>Panjang</span>
+            </div>
+          </div>
+
+          <!-- Kontrol Geser Posisi B -->
+          <div class="bg-rose-50 rounded-2xl p-4 border border-rose-200 space-y-2">
+            <label for="slider-pos-b" class="block text-sm font-extrabold text-rose-800">
+              3. Geser Posisi Benda B
+            </label>
+            <input id="slider-pos-b" type="range" min="0" max="28" value="20" oninput="updateLab()" class="kid-slider w-full" />
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button onclick="alignLabItems()" class="btn-playful w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-extrabold">
+                🧲 Sejajarkan di Garis Awal!
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Misi Mini di Lab -->
+        <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm font-bold text-amber-900">
+            🎯 <strong>Coba Misi Lab:</strong> Buatlah Benda A dan Benda B menjadi <span class="underline">sama panjang</span> dan sejajar!
+          </div>
+          <span id="lab-mission-status" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-extrabold text-amber-700">
+            ⏳ Belum tercapai — geser slider!
+          </span>
+        </div>
+      </div>
+
+      <!-- Bagian C: Eksperimen Pita Kado (Konteks Kehidupan Sehari-hari dari Modul Ajar) -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-pink-200 shadow-sm space-y-4">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold">🎁 PERCOBAAN PITA KADO</span>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-800 mt-1">
+            Pita Mana yang Pas untuk Mengikat Kotak Kue?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">
+            Pak Guru membawa kotak kue kecil dan beberapa pita berbeda panjang. Pilih pita di bawah untuk mencoba mengikat kotaknya!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <!-- Visual Kotak Kue & Pita -->
+          <div class="md:col-span-6 bg-pink-50/60 rounded-2xl p-4 border border-pink-200 flex flex-col items-center">
+            <svg id="gift-svg" viewBox="0 0 280 200" class="w-full max-w-[280px] h-auto" role="img" aria-label="Kotak kue yang dicoba diikat dengan pita">
+              <!-- Bayangan kotak -->
+              <ellipse cx="140" cy="175" rx="85" ry="12" fill="#FBCFE8" opacity="0.6" />
+              <!-- Badan Kotak Kue -->
+              <rect x="70" y="85" width="140" height="82" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="3" />
+              <!-- Tutup Kotak -->
+              <rect x="64" y="68" width="152" height="24" rx="7" fill="#FDE68A" stroke="#D97706" stroke-width="3" />
+              <!-- Visual Pita (diubah via JS) -->
+              <g id="gift-ribbon-layer"></g>
+            </svg>
+            <div id="gift-status-text" class="mt-2 text-center text-sm font-extrabold text-slate-700">
+              Pilih salah satu pita di samping untuk mencobanya!
+            </div>
+          </div>
+
+          <!-- Pilihan Pita -->
+          <div class="md:col-span-6 space-y-3">
+            <button onclick="tryGiftRibbon('short')" id="ribbon-btn-short" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 hover:border-pink-400 bg-white text-left transition space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-slate-800">🎀 Pita Pendek (Merah Muda)</span>
+                <span class="text-xs font-bold text-slate-400">Klik coba</span>
+              </div>
+              <div class="h-4 w-2/5 bg-pink-400 rounded-full border border-pink-500"></div>
+            </button>
+
+            <button onclick="tryGiftRibbon('fit')" id="ribbon-btn-fit" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 hover:border-pink-400 bg-white text-left transition space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-slate-800">🎀 Pita Panjang (Ungu)</span>
+                <span class="text-xs font-bold text-slate-400">Klik coba</span>
+              </div>
+              <div class="h-4 w-4/5 bg-purple-500 rounded-full border border-purple-600"></div>
+            </button>
+
+            <div id="gift-feedback" class="hidden rounded-2xl p-3.5 text-sm font-bold"></div>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3 border border-slate-200">
+          ℹ️ <strong>Catatan Belajar:</strong> Simulasi ini adalah model sederhana untuk berlatih membandingkan panjang tanpa penggaris. Di kelas, kamu juga bisa mencobanya langsung dengan pita dan kotak kue sungguhan!
+        </p>
+      </div>
+
+      <!-- Tombol Lanjut -->
+      <div class="flex justify-end">
+        <button onclick="navigateTo('game')" class="btn-playful px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-base sm:text-lg">
+          Lanjut ke Permainan Pensil ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: PERMAINAN "KUMPULKAN PENSILNYA" ==================== -->
+    <section id="view-game" class="hidden fade-in space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-emerald-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">🎮 PERMAINAN KELAS</span>
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-800 mt-1">
+              Permainan "Kumpulkan Bendanya!"
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="game-progress-badge" class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-extrabold text-sm">
+              Misi 1 / 4
+            </span>
+          </div>
+        </div>
+
+        <!-- Instruksi Misi Saat Ini -->
+        <div class="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-2xl p-4 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-xs font-extrabold uppercase tracking-wide text-amber-700">Instruksi Pak Guru:</div>
+            <div id="game-instruction" class="text-lg sm:text-xl font-display font-bold text-slate-800">
+              Temukan dan klik pensil yang PALING PANJANG!
+            </div>
+          </div>
+          <button onclick="toggleGameGuideLine()" id="btn-game-guide" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm border border-amber-300 transition">
+            📏 Tampilkan Garis Bantu
+          </button>
+        </div>
+
+        <!-- Area Benda Interaktif -->
+        <div class="grid-mat rounded-2xl border-2 border-slate-200 p-4 sm:p-5 relative">
+          <div class="flex items-center justify-between text-xs font-extrabold text-red-500 mb-3">
+            <span>🚩 UJUNG KIRI SUDAH SEJAJAR</span>
+            <span id="game-select-hint" class="text-slate-500">Klik benda yang tepat</span>
+          </div>
+
+          <div id="game-items-container" class="space-y-3 relative pl-3">
+            <!-- Garis awal kiri -->
+            <div class="absolute top-0 bottom-0 left-1 w-1 bg-red-400 rounded-full"></div>
+            <!-- Benda dirender oleh JavaScript -->
+          </div>
+        </div>
+
+        <!-- Umpan Balik & Kontrol Misi -->
+        <div id="game-feedback" class="hidden rounded-2xl p-4 text-sm sm:text-base font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex gap-2">
+            <button onclick="loadGameMission(0)" data-mission-dot="0" class="mission-dot px-3 py-2 rounded-xl text-xs font-extrabold border-2">Misi 1</button>
+            <button onclick="loadGameMission(1)" data-mission-dot="1" class="mission-dot px-3 py-2 rounded-xl text-xs font-extrabold border-2">Misi 2</button>
+            <button onclick="loadGameMission(2)" data-mission-dot="2" class="mission-dot px-3 py-2 rounded-xl text-xs font-extrabold border-2">Misi 3</button>
+            <button onclick="loadGameMission(3)" data-mission-dot="3" class="mission-dot px-3 py-2 rounded-xl text-xs font-extrabold border-2">Misi 4</button>
+          </div>
+
+          <button id="btn-game-next" onclick="nextGameMission()" class="hidden btn-playful px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold">
+            Misi Berikutnya ➡️
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="navigateTo('lab')" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 font-bold text-slate-700">
+          ⬅️ Kembali ke Lab
+        </button>
+        <button onclick="navigateTo('story')" class="btn-playful px-6 py-3.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-display font-bold text-base sm:text-lg">
+          Lanjut ke Cerita Kring! Kring! ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 3: CERITA KRING! KRING! (IBU BERUANG) ==================== -->
+    <section id="view-story" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-orange-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold">📖 LITERASI & NUMERASI: BUKU "KRING! KRING!"</span>
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-800 mt-1">
+              Bantu Ibu Beruang Mencari Sepeda yang Pas!
+            </h2>
+          </div>
+          <span class="text-xs font-bold text-slate-500">Adaptasi cerita Nurhayati Pujiastuti (Litara)</span>
+        </div>
+
+        <!-- Pengantar Cerita -->
+        <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 text-sm sm:text-base text-slate-700 leading-relaxed">
+          🐻 <strong>Kisah Ibu Beruang & Momo:</strong> Ibu Beruang sering terlambat menjemput Momo karena harus berjalan kaki. Sekarang Ibu ingin belajar naik sepeda! Coba klik sepeda milik teman-teman di bawah untuk membandingkannya dengan badan Ibu Beruang!
+        </div>
+
+        <!-- Panggung Visual Ibu Beruang + Sepeda yang Dicoba -->
+        <div class="bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-100 rounded-3xl p-4 sm:p-6 border-2 border-sky-200 relative overflow-hidden">
+          <div class="story-stage-flex flex flex-col md:flex-row items-center justify-around gap-4 min-h-[240px]">
+            <!-- SVG Ibu Beruang & Sepeda Terpilih -->
+            <div class="w-full max-w-lg">
+              <svg id="story-stage-svg" viewBox="0 0 440 230" class="w-full h-auto" role="img" aria-label="Ibu Beruang membandingkan ukuran sepeda teman-temannya">
+                <!-- Jalan tanah -->
+                <rect x="0" y="192" width="440" height="38" fill="#E7D8B1" />
+                <line x1="0" y1="192" x2="440" y2="192" stroke="#D4BE8A" stroke-width="3" />
+
+                <!-- Ibu Beruang (Ukuran tetap sebagai acuan pembanding!) -->
+                <g id="mama-bear" transform="translate(42, 72)">
+                  <!-- Telinga -->
+                  <circle cx="28" cy="14" r="9" fill="#3B2314" />
+                  <circle cx="52" cy="14" r="9" fill="#3B2314" />
+                  <!-- Badan -->
+                  <ellipse cx="42" cy="72" rx="31" ry="44" fill="#3B2314" />
+                  <!-- Dada putih berbentuk V -->
+                  <path d="M28 45 Q42 56 56 45" fill="none" stroke="#FEF3C7" stroke-width="5" stroke-linecap="round" />
+                  <!-- Kepala -->
+                  <circle cx="42" cy="28" r="22" fill="#3B2314" />
+                  <!-- Moncong -->
+                  <ellipse cx="55" cy="31" rx="10" ry="7" fill="#FEF3C7" />
+                  <circle cx="62" cy="29" r="3" fill="#1E293B" />
+                  <!-- Mata -->
+                  <circle cx="46" cy="23" r="3" fill="#FFFFFF" />
+                  <circle cx="47" cy="23" r="1.5" fill="#1E293B" />
+                  <!-- Tas selempang oranye -->
+                  <path d="M22 44 L55 82" stroke="#EA580C" stroke-width="5" />
+                  <rect x="46" y="75" width="18" height="15" rx="4" fill="#F97316" stroke="#9A3412" stroke-width="2" />
+                  <!-- Kaki -->
+                  <rect x="24" y="106" width="13" height="16" rx="5" fill="#2A180D" />
+                  <rect x="47" y="106" width="13" height="16" rx="5" fill="#2A180D" />
+                  <!-- Label -->
+                  <rect x="4" y="-22" width="78" height="20" rx="8" fill="#FFFFFF" opacity="0.92" />
+                  <text x="43" y="-8" text-anchor="middle" font-size="11" font-weight="800" fill="#3B2314">Ibu Beruang</text>
+                </g>
+
+                <!-- Momo kecil -->
+                <g transform="translate(8, 134)">
+                  <circle cx="15" cy="12" r="9" fill="#3B2314" />
+                  <ellipse cx="15" cy="34" rx="12" ry="17" fill="#3B2314" />
+                  <circle cx="19" cy="12" r="3.5" fill="#FEF3C7" />
+                  <rect x="4" y="25" width="10" height="13" rx="3" fill="#EA580C" />
+                  <rect x="8" y="48" width="5" height="10" rx="2" fill="#2A180D" />
+                  <rect x="17" y="48" width="5" height="10" rx="2" fill="#2A180D" />
+                </g>
+
+                <!-- Layer Sepeda Dinamis -->
+                <g id="story-bike-layer"></g>
+              </svg>
+            </div>
+
+            <!-- Balon Bicara & Penjelasan -->
+            <div id="story-bubble" class="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm w-full md:w-64 space-y-2">
+              <div id="story-bike-title" class="font-display font-bold text-lg text-orange-700">Pilih Sepeda!</div>
+              <p id="story-bike-desc" class="text-sm text-slate-700 font-semibold">
+                Klik salah satu tombol hewan di bawah untuk melihat apakah sepedanya cocok untuk Ibu Beruang.
+              </p>
+              <div id="story-bike-verdict" class="inline-block px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600">
+                Belum dicoba
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Pilihan Sepeda Teman-teman Ibu Beruang -->
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-wide text-slate-500 mb-2">
+            Coba pinjam sepeda teman-teman (sudah dicoba: <span id="story-tried-count">0</span> / 6):
+          </div>
+          <div class="story-bikes-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+            <button onclick="selectStoryBike('flamingo')" data-bike="flamingo" class="story-bike-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-pink-400 bg-white text-center transition">
+              <div class="text-2xl">🦩</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-1">Flamingo</div>
+            </button>
+            <button onclick="selectStoryBike('jerapah')" data-bike="jerapah" class="story-bike-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-yellow-400 bg-white text-center transition">
+              <div class="text-2xl">🦒</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-1">Jerapah</div>
+            </button>
+            <button onclick="selectStoryBike('gajah')" data-bike="gajah" class="story-bike-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 bg-white text-center transition">
+              <div class="text-2xl">🐘</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-1">Gajah</div>
+            </button>
+            <button onclick="selectStoryBike('mantel')" data-bike="mantel" class="story-bike-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-white text-center transition">
+              <div class="text-2xl">🦡</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-1">Mantel Emas</div>
+            </button>
+            <button onclick="selectStoryBike('tarsius')" data-bike="tarsius" class="story-bike-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-purple-400 bg-white text-center transition">
+              <div class="text-2xl">🐒</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-1">Tarsius</div>
+            </button>
+            <button onclick="selectStoryBike('orangutan')" data-bike="orangutan" class="story-bike-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 bg-white text-center transition">
+              <div class="text-2xl">🦧</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-1">Orangutan</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini Bengkel: Murid Atur Sendiri Ukuran Sepeda Ibu Beruang -->
+        <div class="bg-emerald-50 rounded-2xl p-4 sm:p-5 border-2 border-emerald-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-emerald-900">
+              🔧 Bengkel Mini: Atur Panjang Sepeda Sendiri!
+            </h3>
+            <span id="custom-bike-badge" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-white text-emerald-800 border border-emerald-300">
+              Geser untuk mencoba!
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-emerald-800">
+            Geser ukuran sepeda di bawah sampai <strong>PAS</strong> dengan tinggi dan panjang badan Ibu Beruang!
+          </p>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <input id="custom-bike-slider" type="range" min="1" max="5" step="1" value="1" oninput="updateCustomBike()" class="kid-slider w-full sm:flex-1" />
+            <div class="flex justify-between w-full sm:w-auto gap-2 text-xs font-extrabold text-emerald-800">
+              <span>Sangat Kecil</span>
+              <span>•</span>
+              <span>Pas</span>
+              <span>•</span>
+              <span>Sangat Besar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="navigateTo('game')" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 font-bold text-slate-700">
+          ⬅️ Kembali ke Permainan
+        </button>
+        <button onclick="navigateTo('quiz')" class="btn-playful px-6 py-3.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-base sm:text-lg">
+          Lanjut ke Tantangan (Asesmen) ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 4: TANTANGAN / ASESMEN SUMATIF ==================== -->
+    <section id="view-quiz" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-purple-200 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold">⭐ TANTANGAN MANDIRI (ASESMEN)</span>
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-800 mt-1">
+              Ayo Uji Kemampuanmu!
+            </h2>
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">
+            🔄 Ulangi Soal
+          </button>
+        </div>
+
+        <!-- SOAL 1 (20 Poin): Pilih benda yang lebih pendek (Pohon Ungu vs Hijau) -->
+        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border-2 border-slate-200 space-y-3" id="q1-card">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-800">
+              1. Pilihlah pohon yang <span class="text-rose-600 underline">lebih pendek</span>!
+            </h3>
+            <span class="text-xs font-extrabold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-lg">20 Poin</span>
+          </div>
+          <div class="q1-grid grid grid-cols-2 gap-4 max-w-md mx-auto">
+            <button onclick="answerQ1('ungu')" data-q1="ungu" class="q1-opt p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 flex flex-col items-center justify-end transition">
+              <svg viewBox="0 0 90 130" class="w-20 h-28" role="img" aria-label="Pohon ungu lebih pendek">
+                <rect x="38" y="96" width="14" height="28" rx="4" fill="#B45309" />
+                <rect x="24" y="42" width="42" height="60" rx="20" fill="#6366F1" />
+                <line x1="10" y1="124" x2="80" y2="124" stroke="#94A3B8" stroke-width="2" />
+              </svg>
+              <span class="mt-2 font-extrabold text-sm text-slate-700">Pohon Ungu</span>
+            </button>
+            <button onclick="answerQ1('hijau')" data-q1="hijau" class="q1-opt p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 flex flex-col items-center justify-end transition">
+              <svg viewBox="0 0 90 130" class="w-20 h-28" role="img" aria-label="Pohon hijau lebih panjang">
+                <rect x="38" y="94" width="14" height="30" rx="4" fill="#B45309" />
+                <rect x="22" y="10" width="46" height="90" rx="22" fill="#22C55E" />
+                <line x1="10" y1="124" x2="80" y2="124" stroke="#94A3B8" stroke-width="2" />
+              </svg>
+              <span class="mt-2 font-extrabold text-sm text-slate-700">Pohon Hijau</span>
+            </button>
+          </div>
+          <div id="q1-feedback" class="hidden rounded-xl p-3 text-sm font-bold"></div>
+        </div>
+
+        <!-- SOAL 2 (20 Poin): Pilih sepeda yang lebih panjang (Kuda vs Rubah) -->
+        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border-2 border-slate-200 space-y-3" id="q2-card">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-800">
+              2. Pilihlah sepeda yang <span class="text-sky-600 underline">lebih panjang</span>!
+            </h3>
+            <span class="text-xs font-extrabold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-lg">20 Poin</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button onclick="answerQ2('kuda')" data-q2="kuda" class="q2-opt p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 flex flex-col items-center transition">
+              <svg viewBox="0 0 220 100" class="w-full max-w-[210px] h-24" role="img" aria-label="Sepeda Kuda yang lebih panjang berwarna cokelat kemerahan">
+                <circle cx="38" cy="70" r="22" fill="none" stroke="#475569" stroke-width="5" />
+                <circle cx="182" cy="70" r="22" fill="none" stroke="#475569" stroke-width="5" />
+                <path d="M38 70 L78 40 L152 40 L182 70 M78 40 L95 70 L38 70" fill="none" stroke="#C2410C" stroke-width="6" stroke-linecap="round" />
+                <rect x="140" y="24" width="24" height="14" rx="4" fill="#F59E0B" />
+                <path d="M68 32 L88 32 M115 32 L135 32" stroke="#1E293B" stroke-width="5" stroke-linecap="round" />
+                <path d="M152 40 L155 20 L168 20" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round" />
+              </svg>
+              <span class="mt-1 font-extrabold text-sm text-slate-700">🐴 Sepeda Kuda (Cokelat)</span>
+            </button>
+            <button onclick="answerQ2('rubah')" data-q2="rubah" class="q2-opt p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 flex flex-col items-center transition">
+              <svg viewBox="0 0 220 100" class="w-full max-w-[210px] h-24" role="img" aria-label="Sepeda Rubah yang lebih pendek berwarna biru">
+                <circle cx="62" cy="72" r="18" fill="none" stroke="#475569" stroke-width="5" />
+                <circle cx="152" cy="72" r="18" fill="none" stroke="#475569" stroke-width="5" />
+                <path d="M62 72 L92 48 L136 48 L152 72 M92 48 L104 72 L62 72" fill="none" stroke="#3B82F6" stroke-width="5" stroke-linecap="round" />
+                <path d="M84 42 L100 42" stroke="#1E293B" stroke-width="5" stroke-linecap="round" />
+                <path d="M136 48 L140 30 L152 30" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round" />
+              </svg>
+              <span class="mt-1 font-extrabold text-sm text-slate-700">🦊 Sepeda Rubah (Biru)</span>
+            </button>
+          </div>
+          <div id="q2-feedback" class="hidden rounded-xl p-3 text-sm font-bold"></div>
+        </div>
+
+        <!-- SOAL 3 (20 Poin): Pilih 2 hewan yang ekornya sama panjang -->
+        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border-2 border-slate-200 space-y-3" id="q3-card">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-800">
+              3. Klik <span class="text-emerald-600 underline">2 hewan</span> yang ekornya <strong>sama panjang</strong>!
+            </h3>
+            <span class="text-xs font-extrabold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-lg">20 Poin</span>
+          </div>
+          <p class="text-xs text-slate-500 font-semibold">Perhatikan garis ekor masing-masing hewan yang disejajarkan di sebelah kiri!</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Hewan 1: Monyet A (Ekor panjang 130) -->
+            <button onclick="toggleQ3('monyet1')" data-q3="monyet1" class="q3-opt p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 text-left transition">
+              <div class="font-extrabold text-sm text-slate-800 mb-1">🐵 Monyet A</div>
+              <svg viewBox="0 0 210 34" class="w-full h-8" role="img" aria-label="Ekor Monyet A panjang">
+                <line x1="6" y1="4" x2="6" y2="30" stroke="#EF4444" stroke-width="3" />
+                <path d="M8 18 Q65 26 140 16" fill="none" stroke="#92400E" stroke-width="7" stroke-linecap="round" />
+                <circle cx="144" cy="16" r="5" fill="#78350F" />
+              </svg>
+            </button>
+            <!-- Hewan 2: Tupai/Berang (Ekor pendek 55) -->
+            <button onclick="toggleQ3('tupai')" data-q3="tupai" class="q3-opt p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 text-left transition">
+              <div class="font-extrabold text-sm text-slate-800 mb-1">🐿️ Tupai</div>
+              <svg viewBox="0 0 210 34" class="w-full h-8" role="img" aria-label="Ekor Tupai pendek">
+                <line x1="6" y1="4" x2="6" y2="30" stroke="#EF4444" stroke-width="3" />
+                <path d="M8 18 Q35 10 62 18" fill="none" stroke="#64748B" stroke-width="9" stroke-linecap="round" />
+              </svg>
+            </button>
+            <!-- Hewan 3: Monyet B (Ekor panjang 130 - SAMA dengan Monyet A) -->
+            <button onclick="toggleQ3('monyet2')" data-q3="monyet2" class="q3-opt p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 text-left transition">
+              <div class="font-extrabold text-sm text-slate-800 mb-1">🐒 Monyet B</div>
+              <svg viewBox="0 0 210 34" class="w-full h-8" role="img" aria-label="Ekor Monyet B sama panjang dengan Monyet A">
+                <line x1="6" y1="4" x2="6" y2="30" stroke="#EF4444" stroke-width="3" />
+                <path d="M8 18 Q65 26 140 16" fill="none" stroke="#92400E" stroke-width="7" stroke-linecap="round" />
+                <circle cx="144" cy="16" r="5" fill="#78350F" />
+              </svg>
+            </button>
+            <!-- Hewan 4: Tarsius (Ekor lebih pendek 95) -->
+            <button onclick="toggleQ3('tarsius')" data-q3="tarsius" class="q3-opt p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 text-left transition">
+              <div class="font-extrabold text-sm text-slate-800 mb-1">🐾 Tarsius</div>
+              <svg viewBox="0 0 210 34" class="w-full h-8" role="img" aria-label="Ekor Tarsius sedang">
+                <line x1="6" y1="4" x2="6" y2="30" stroke="#EF4444" stroke-width="3" />
+                <path d="M8 18 Q50 24 98 16" fill="none" stroke="#A16207" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+          <div id="q3-feedback" class="hidden rounded-xl p-3 text-sm font-bold"></div>
+        </div>
+
+        <!-- SOAL 4 (40 Poin): Mengurutkan Sepeda Harimau, Rubah, Mantel Emas -->
+        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border-2 border-slate-200 space-y-4" id="q4-card">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-800">
+              4. Amati 3 sepeda berikut, lalu urutkan dari yang <span class="text-purple-700 underline">PALING PANJANG</span> ke <span class="text-rose-600 underline">PALING PENDEK</span>!
+            </h3>
+            <span class="text-xs font-extrabold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-lg shrink-0">40 Poin</span>
+          </div>
+
+          <!-- Visual 3 Sepeda sejajar di kiri -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+            <!-- Sepeda Rubah (Sedang) -->
+            <div class="flex items-center gap-3">
+              <span class="w-24 text-xs sm:text-sm font-extrabold text-sky-700 shrink-0">🦊 Rubah</span>
+              <div class="flex-1 border-l-4 border-red-400 pl-2">
+                <svg viewBox="0 0 260 44" class="w-full max-w-[300px] h-11" role="img" aria-label="Sepeda Rubah ukuran sedang">
+                  <circle cx="22" cy="28" r="12" fill="none" stroke="#475569" stroke-width="4" />
+                  <circle cx="132" cy="28" r="12" fill="none" stroke="#475569" stroke-width="4" />
+                  <path d="M22 28 L55 12 L118 12 L132 28" fill="none" stroke="#3B82F6" stroke-width="5" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <!-- Sepeda Harimau (Paling Panjang - tandem 3 tempat duduk) -->
+            <div class="flex items-center gap-3">
+              <span class="w-24 text-xs sm:text-sm font-extrabold text-amber-700 shrink-0">🐯 Harimau</span>
+              <div class="flex-1 border-l-4 border-red-400 pl-2">
+                <svg viewBox="0 0 260 44" class="w-full max-w-[300px] h-11" role="img" aria-label="Sepeda Harimau paling panjang dengan 3 kursi">
+                  <circle cx="22" cy="28" r="12" fill="none" stroke="#475569" stroke-width="4" />
+                  <circle cx="235" cy="28" r="12" fill="none" stroke="#475569" stroke-width="4" />
+                  <path d="M22 28 L60 12 L218 12 L235 28" fill="none" stroke="#6366F1" stroke-width="5" stroke-linecap="round" />
+                  <line x1="75" y1="12" x2="75" y2="28" stroke="#6366F1" stroke-width="4" />
+                  <line x1="145" y1="12" x2="145" y2="28" stroke="#6366F1" stroke-width="4" />
+                </svg>
+              </div>
+            </div>
+            <!-- Sepeda Mantel Emas (Paling Pendek) -->
+            <div class="flex items-center gap-3">
+              <span class="w-24 text-xs sm:text-sm font-extrabold text-emerald-700 shrink-0">🦡 Mantel Emas</span>
+              <div class="flex-1 border-l-4 border-red-400 pl-2">
+                <svg viewBox="0 0 260 44" class="w-full max-w-[300px] h-11" role="img" aria-label="Sepeda Mantel Emas paling pendek">
+                  <circle cx="18" cy="30" r="10" fill="none" stroke="#475569" stroke-width="4" />
+                  <circle cx="72" cy="30" r="10" fill="none" stroke="#475569" stroke-width="4" />
+                  <path d="M18 30 L34 16 L60 16 L72 30" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interaksi Mengurutkan (Klik tombol untuk memasukkan ke kotak urutan 1, 2, 3) -->
+          <div class="space-y-3">
+            <div class="text-xs sm:text-sm font-bold text-slate-700">
+              Klik nama pemilik sepeda secara berurutan dari <strong>Paling Panjang (1)</strong> ke <strong>Paling Pendek (3)</strong>:
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="pickQ4Order('Harimau')" id="q4-btn-Harimau" class="btn-playful px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-sm border-2 border-amber-300">
+                🐯 Harimau
+              </button>
+              <button onclick="pickQ4Order('Rubah')" id="q4-btn-Rubah" class="btn-playful px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-sm border-2 border-sky-300">
+                🦊 Rubah
+              </button>
+              <button onclick="pickQ4Order('Mantel Emas')" id="q4-btn-Mantel Emas" class="btn-playful px-4 py-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold text-sm border-2 border-emerald-300">
+                🦡 Mantel Emas
+              </button>
+              <button onclick="clearQ4Order()" class="px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs">
+                ✖️ Hapus Urutan
+              </button>
+            </div>
+
+            <!-- 3 Kotak Hasil Urutan -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="bg-white rounded-2xl p-3 border-2 border-dashed border-purple-300 text-center">
+                <div class="text-[11px] font-extrabold text-purple-600 uppercase">1. Paling Panjang</div>
+                <div id="q4-slot-0" class="font-display font-bold text-base text-slate-800 mt-1">...</div>
+              </div>
+              <div class="bg-white rounded-2xl p-3 border-2 border-dashed border-purple-300 text-center">
+                <div class="text-[11px] font-extrabold text-purple-600 uppercase">2. Sedang</div>
+                <div id="q4-slot-1" class="font-display font-bold text-base text-slate-800 mt-1">...</div>
+              </div>
+              <div class="bg-white rounded-2xl p-3 border-2 border-dashed border-purple-300 text-center">
+                <div class="text-[11px] font-extrabold text-purple-600 uppercase">3. Paling Pendek</div>
+                <div id="q4-slot-2" class="font-display font-bold text-base text-slate-800 mt-1">...</div>
+              </div>
+            </div>
+          </div>
+          <div id="q4-feedback" class="hidden rounded-xl p-3 text-sm font-bold"></div>
+        </div>
+
+        <!-- Tombol Periksa Semua & Hasil Skor -->
+        <div class="flex flex-col items-center gap-4 pt-2">
+          <button onclick="submitQuiz()" class="btn-playful px-8 py-4 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-lg">
+            ✅ Periksa Jawabanku!
+          </button>
+
+          <div id="quiz-summary" class="hidden w-full rounded-3xl p-5 border-2 text-center space-y-2 pop-celebrate">
+            <!-- Diisi otomatis oleh JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="navigateTo('story')" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 font-bold text-slate-700">
+          ⬅️ Kembali ke Cerita
+        </button>
+        <button onclick="navigateTo('reflect')" class="btn-playful px-6 py-3.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white font-display font-bold text-base sm:text-lg">
+          Lanjut ke Refleksi Post-it ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 5: REFLEKSI PAPAN POST-IT & KESIMPULAN ==================== -->
+    <section id="view-reflect" class="hidden fade-in space-y-6">
+      <!-- Ringkasan Inti Pembelajaran -->
+      <div class="bg-gradient-to-br from-emerald-50 to-sky-50 rounded-3xl p-5 sm:p-6 border-2 border-emerald-200 shadow-sm space-y-3">
+        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">🌟 SIMPULAN BELAJAR HARI INI</span>
+        <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-800">
+          Hebat! Ini yang Sudah Kita Pelajari:
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div class="bg-white rounded-2xl p-4 border border-emerald-200">
+            <div class="text-2xl mb-1">🚩</div>
+            <div class="font-extrabold text-slate-800 text-sm">1. Sejajarkan Ujung</div>
+            <p class="text-xs text-slate-600 mt-1">Letakkan ujung benda sejajar di garis awal agar mata tidak tertipu.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-emerald-200">
+            <div class="text-2xl mb-1">👀</div>
+            <div class="font-extrabold text-slate-800 text-sm">2. Bandingkan Langsung</div>
+            <p class="text-xs text-slate-600 mt-1">Kita bisa tahu benda lebih panjang, lebih pendek, atau sama panjang tanpa penggaris.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-emerald-200">
+            <div class="text-2xl mb-1">🚲</div>
+            <div class="font-extrabold text-slate-800 text-sm">3. Bermanfaat Sehari-hari</div>
+            <p class="text-xs text-slate-600 mt-1">Berguna untuk memilih pita kado, mengenali pensil, dan memilih sepeda yang pas!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Papan Refleksi Post-it Pink & Kuning (Sesuai Kegiatan Penutup Modul Ajar) -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-pink-200 shadow-sm space-y-5">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold">📝 REFLEKSI PAPAN POST-IT</span>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-800 mt-1">
+            Bagaimana Perasaanmu Belajar Hari Ini?
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Pilih atau tulis pendapatmu pada kertas Post-it <strong>Pink</strong> (paling menyenangkan) dan <strong>Kuning</strong> (yang masih membingungkan), lalu tempelkan ke papan kelas!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Post-it Pink -->
+          <div class="bg-pink-100 rounded-2xl p-4 border-2 border-pink-300 space-y-3">
+            <div class="font-display font-bold text-pink-900 text-base">
+              💖 Post-it Pink: Hal Paling Menyenangkan
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="fillPostit('pink', 'Main kumpulkan pensil seru!')" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-pink-800 border border-pink-200">✏️ Main Pensil</button>
+              <button onclick="fillPostit('pink', 'Suka cerita sepeda Ibu Beruang!')" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-pink-800 border border-pink-200">🚲 Cerita Kring!</button>
+              <button onclick="fillPostit('pink', 'Seru menggeser benda di Lab!')" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-pink-800 border border-pink-200">🔬 Lab Bandingkan</button>
+            </div>
+            <input id="input-postit-pink" type="text" maxlength="70" placeholder="Atau tulis sendiri di sini..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pink-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+
+          <!-- Post-it Kuning -->
+          <div class="bg-yellow-100 rounded-2xl p-4 border-2 border-yellow-300 space-y-3">
+            <div class="font-display font-bold text-amber-900 text-base">
+              💛 Post-it Kuning: Hal yang Masih Membingungkan
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="fillPostit('yellow', 'Sudah paham semua, hore!')" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-amber-900 border border-yellow-300">😊 Sudah Paham</button>
+              <button onclick="fillPostit('yellow', 'Masih latihan mengurutkan 3 benda')" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-amber-900 border border-yellow-300">📊 Mengurutkan</button>
+              <button onclick="fillPostit('yellow', 'Masih latihan mencari yang sama panjang')" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-amber-900 border border-yellow-300">📏 Sama Panjang</button>
+            </div>
+            <input id="input-postit-yellow" type="text" maxlength="70" placeholder="Atau tulis sendiri di sini..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-yellow-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <button onclick="postReflection()" class="btn-playful px-7 py-3.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white font-display font-bold text-base sm:text-lg">
+            📌 Tempel ke Papan Kelas!
+          </button>
+        </div>
+
+        <div id="reflect-msg" class="hidden text-center text-sm font-extrabold text-emerald-700 bg-emerald-50 rounded-xl p-3 border border-emerald-200"></div>
+
+        <!-- Papan Tulis Hijau Virtual -->
+        <div class="bg-emerald-900 rounded-3xl p-5 border-8 border-amber-700 shadow-inner min-h-[180px]">
+          <div class="text-emerald-200/80 font-display text-sm mb-3 flex items-center justify-between">
+            <span>📋 PAPAN REFLEKSI KELAS 1 — MIS NURUL HUDA PANGKATREJO</span>
+            <span class="text-xs">Guru: Khoirul Anam</span>
+          </div>
+          <div id="postit-board" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <!-- Contoh Post-it awal penyemangat -->
+            <div class="postit-note bg-pink-200 text-pink-950 p-3.5 rounded-xl -rotate-1">
+              <div class="text-[11px] font-extrabold opacity-70 mb-1">💖 Paling Menyenangkan</div>
+              <div class="text-sm font-bold">Belajar sambil bermain bersama teman-teman!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="navigateTo('quiz')" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 font-bold text-slate-700">
+          ⬅️ Kembali ke Tantangan
+        </button>
+        <button onclick="navigateTo('home')" class="btn-playful px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-base">
+          🏠 Kembali ke Beranda
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER RINGKAS ==================== -->
+  <footer class="mt-auto py-4 px-4 text-center text-xs text-slate-500 border-t border-amber-100 bg-white/70">
+    Aplikasi Pembelajaran Interaktif • Matematika Kelas 1 MI (Fase A) • <strong>Khoirul Anam</strong> • <strong>MIS Nurul Huda Pangkatrejo</strong>
+  </footer>
+
+  </div> <!-- Penutup #app-shell -->
+
+  <!-- ==================== MODAL PETUNJUK PENGGUNAAN ==================== -->
+  <div id="help-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-amber-200 shadow-2xl space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 id="help-title" class="font-display font-bold text-xl text-slate-800">📖 Petunjuk Penggunaan</h3>
+        <button onclick="toggleHelpModal(false)" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600" aria-label="Tutup petunjuk">✕</button>
+      </div>
+      <ol class="space-y-2.5 text-sm text-slate-700 font-semibold list-decimal pl-5">
+        <li>Pilih mode tampilan <strong>Lanskap 16:9</strong> (proyektor/laptop) atau <strong>Potret 9:16</strong> (ponsel) pada bilah paling atas kapan saja.</li>
+        <li>Gunakan tombol <strong>1 sampai 5</strong> di bagian atas untuk berpindah kegiatan belajar.</li>
+        <li>Di <strong>Lab Bandingkan</strong>, geser tombol bulat oranye untuk mengubah panjang benda dan menyamakannya di garis awal merah.</li>
+        <li>Di <strong>Main Pensil</strong> dan <strong>Cerita Kring!</strong>, cukup klik gambar benda atau hewan yang ingin kamu coba.</li>
+        <li>Di <strong>Tantangan</strong>, jawab semua 4 soal lalu tekan <em>Periksa Jawabanku</em> untuk melihat nilaimu.</li>
+        <li>Tidak perlu memasukkan data pribadi—langsung belajar dengan aman dan gembira!</li>
+      </ol>
+      <button onclick="toggleHelpModal(false)" class="btn-playful w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold">
+        Siap, Mengerti! 👍
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIKA INTERAKTIF ==================== -->
+  <script>
+    /* =====================================================================
+       1. SISTEM SUARA AMAN (WEB AUDIO API — TANPA FILE EKSTERNAL)
+       ===================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Efek suara singkat ramah anak: 'click', 'success', 'tryagain', 'kring'
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'click') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'success') {
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.11, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.24);
+          });
+        } else if (type === 'tryagain') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.linearRampToValueAtTime(240, now + 0.16);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } else if (type === 'kring') {
+          [1100, 1480].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.1, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.2);
+          });
+        }
+      } catch (err) {
+        // Abaikan jika browser membatasi audio
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati';
+      if (soundEnabled) playTone('click');
+    }
+
+    function toggleHelpModal(show) {
+      const modal = document.getElementById('help-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      playTone('click');
+    }
+
+    /* =====================================================================
+       2. NAVIGASI ANTAR HALAMAN
+       ===================================================================== */
+    const views = ['home', 'lab', 'game', 'story', 'quiz', 'reflect'];
+
+    function navigateTo(viewName) {
+      playTone('click');
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      const header = document.getElementById('top-header');
+      header.classList.toggle('hidden', viewName === 'home');
+
+      // Perbarui gaya tombol navigasi aktif
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const isActive = btn.dataset.nav === viewName;
+        if (isActive) {
+          btn.className = 'nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-amber-500 text-white shadow-sm';
+        } else {
+          btn.className = 'nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-slate-100 hover:bg-amber-100 text-slate-700';
+        }
+      });
+
+      // Gulir kembali ke atas di dalam bingkai aplikasi maupun jendela utama
+      const shell = document.getElementById('app-shell');
+      if (shell) shell.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       2B. PENGATUR MODE TAMPILAN: LANSKAP 16:9 & POTRET 9:16
+       ===================================================================== */
+    function setDisplayMode(mode, silent) {
+      if (!silent) playTone('click');
+      const body = document.body;
+      const btnLand = document.getElementById('btn-mode-landscape');
+      const btnPort = document.getElementById('btn-mode-portrait');
+      const statusPill = document.getElementById('viewport-status-pill');
+
+      if (mode === 'portrait') {
+        body.classList.remove('mode-landscape');
+        body.classList.add('mode-portrait');
+        btnPort.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-amber-500 text-white shadow-sm';
+        btnLand.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-slate-600 hover:bg-amber-50';
+        statusPill.textContent = 'Potret 9:16';
+      } else {
+        body.classList.remove('mode-portrait');
+        body.classList.add('mode-landscape');
+        btnLand.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-amber-500 text-white shadow-sm';
+        btnPort.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-slate-600 hover:bg-amber-50';
+        statusPill.textContent = 'Lanskap 16:9';
+      }
+    }
+
+    // Pembuat ilustrasi SVG horizontal untuk benda di Lab
+    let currentLabObject = 'pencil';
+
+    function renderHorizontalObject(type, primaryColor, accentColor, labelText) {
+      if (type === 'pencil') {
+        return `
+          <div class="w-full h-10 flex items-center">
+            <div class="w-3.5 h-8 rounded-l-md bg-pink-400 shrink-0 border-y border-l border-pink-500"></div>
+            <div class="w-2.5 h-8 bg-slate-300 shrink-0 border-y border-slate-400"></div>
+            <div class="flex-1 h-8 flex items-center px-2 text-xs font-extrabold text-white truncate" style="background:${primaryColor}; box-shadow: inset 0 5px 0 ${accentColor};">
+              ${labelText}
+            </div>
+            <svg viewBox="0 0 26 32" class="w-6 h-8 shrink-0" aria-hidden="true">
+              <polygon points="0,0 26,16 0,32" fill="#FDE68A" />
+              <polygon points="16,10 26,16 16,22" fill="#1E293B" />
+            </svg>
+          </div>`;
+      } else if (type === 'ribbon') {
+        return `
+          <div class="w-full h-9 flex items-center">
+            <div class="flex-1 h-8 rounded-l-lg flex items-center px-3 text-xs font-extrabold text-white border-y-2 border-l-2 border-dashed border-white/60 truncate" style="background:${primaryColor};">
+              🎀 ${labelText}
+            </div>
+            <svg viewBox="0 0 20 32" class="w-5 h-8 shrink-0" aria-hidden="true">
+              <polygon points="0,0 20,0 10,16 20,32 0,32" fill="${primaryColor}" />
+            </svg>
+          </div>`;
+      } else {
+        // Penggaris polos (tanpa angka agar fokus perbandingan langsung tanpa alat ukur)
+        return `
+          <div class="w-full h-9 rounded-lg border-2 flex flex-col justify-between overflow-hidden" style="background:${primaryColor}; border-color:${accentColor};">
+            <div class="flex justify-around px-1 pt-0.5 opacity-60">
+              <span class="w-0.5 h-2 bg-white"></span><span class="w-0.5 h-3 bg-white"></span><span class="w-0.5 h-2 bg-white"></span><span class="w-0.5 h-3 bg-white"></span><span class="w-0.5 h-2 bg-white"></span><span class="w-0.5 h-3 bg-white"></span><span class="w-0.5 h-2 bg-white"></span>
+            </div>
+            <div class="px-2 pb-1 text-[11px] font-extrabold text-white truncate">${labelText}</div>
+          </div>`;
+      }
+    }
+
+    function setLabObject(objType) {
+      currentLabObject = objType;
+      playTone('click');
+      document.querySelectorAll('.lab-obj-btn').forEach(btn => {
+        const active = btn.dataset.labObj === objType;
+        btn.className = active
+          ? 'lab-obj-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-sky-500 text-white border-sky-600'
+          : 'lab-obj-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 bg-white text-slate-700 border-slate-200 hover:border-sky-300';
+      });
+      updateLab();
+    }
+
+    function updateLab() {
+      const lenA = parseInt(document.getElementById('slider-len-a').value, 10);
+      const lenB = parseInt(document.getElementById('slider-len-b').value, 10);
+      const posB = parseInt(document.getElementById('slider-pos-b').value, 10);
+
+      // Skala aman agar tidak meluber keluar kotak saat posB digeser
+      const maxWidthB = Math.max(20, 100 - posB);
+      const displayWidthA = lenA * 0.85;
+      const displayWidthB = Math.min(lenB * 0.85, maxWidthB);
+
+      const itemA = document.getElementById('lab-item-a');
+      const wrapB = document.getElementById('lab-item-b-wrap');
+      const itemB = document.getElementById('lab-item-b');
+
+      itemA.style.width = displayWidthA + '%';
+      wrapB.style.marginLeft = posB + '%';
+      wrapB.style.width = displayWidthB + '%';
+
+      const names = { pencil: 'Pensil', ribbon: 'Pita', ruler: 'Penggaris' };
+      const nm = names[currentLabObject];
+
+      itemA.innerHTML = renderHorizontalObject(currentLabObject, '#0284C7', '#38BDF8', nm + ' A');
+      itemB.innerHTML = renderHorizontalObject(currentLabObject, '#EA580C', '#FB923C', nm + ' B');
+
+      const badge = document.getElementById('lab-align-badge');
+      const resultBox = document.getElementById('lab-result-box');
+      const missionStatus = document.getElementById('lab-mission-status');
+
+      if (posB > 0) {
+        badge.className = 'px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
+        badge.textContent = '⚠️ Ujung Belum Sejajar!';
+        resultBox.className = 'mt-3 rounded-2xl p-4 border-2 bg-rose-50 border-rose-300 text-rose-900';
+        resultBox.innerHTML = `
+          <div class="font-extrabold text-sm sm:text-base">👀 Hati-hati! Ujung ${nm} B tidak berada di garis awal merah!</div>
+          <p class="text-xs sm:text-sm mt-1">
+            Jika ujungnya tidak sejajar, benda yang pendek bisa terlihat seolah-olah lebih panjang. Klik tombol <strong>"Sejajarkan di Garis Awal!"</strong> untuk melihat hasil sebenarnya!
+          </p>`;
+      } else {
+        badge.className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        badge.textContent = '✅ Ujung Sudah Sejajar';
+        resultBox.className = 'mt-3 rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-300 text-emerald-900';
+
+        if (Math.abs(lenA - lenB) <= 2) {
+          resultBox.innerHTML = `
+            <div class="font-extrabold text-sm sm:text-base">✨ Hasil: ${nm} A <u>SAMA PANJANG</u> dengan ${nm} B!</div>
+            <p class="text-xs sm:text-sm mt-1">Karena ujung kiri sudah sejajar di garis merah dan ujung kanannya berakhir di tempat yang sama.</p>`;
+          missionStatus.className = 'px-3 py-1.5 rounded-xl bg-emerald-500 text-white text-xs font-extrabold';
+          missionStatus.textContent = '🎉 Misi Lab Tercapai! Sama Panjang!';
+        } else if (lenA > lenB) {
+          resultBox.innerHTML = `
+            <div class="font-extrabold text-sm sm:text-base">📏 Hasil: ${nm} A <u>LEBIH PANJANG</u> daripada ${nm} B (atau ${nm} B lebih pendek).</div>
+            <p class="text-xs sm:text-sm mt-1">Lihat! Ujung kanan ${nm} A menjulur lebih jauh dibandingkan ${nm} B.</p>`;
+        } else {
+          resultBox.innerHTML = `
+            <div class="font-extrabold text-sm sm:text-base">📏 Hasil: ${nm} B <u>LEBIH PANJANG</u> daripada ${nm} A (atau ${nm} A lebih pendek).</div>
+            <p class="text-xs sm:text-sm mt-1">Lihat! Ujung kanan ${nm} B menjulur lebih jauh dibandingkan ${nm} A.</p>`;
+        }
+      }
+    }
+
+    function alignLabItems() {
+      document.getElementById('slider-pos-b').value = 0;
+      playTone('success');
+      updateLab();
+    }
+
+    // Eksperimen Pita Kado
+    function tryGiftRibbon(type) {
+      const layer = document.getElementById('gift-ribbon-layer');
+      const statusText = document.getElementById('gift-status-text');
+      const fb = document.getElementById('gift-feedback');
+
+      fb.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'border-rose-300', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-300', 'border-2');
+      fb.classList.add('border-2');
+
+      if (type === 'short') {
+        playTone('tryagain');
+        // Pita tidak cukup sampai ke tengah atas
+        layer.innerHTML = `
+          <rect x="131" y="122" width="18" height="45" fill="#F472B6" />
+          <path d="M131 122 L118 110 M149 122 L162 110" stroke="#EC4899" stroke-width="5" stroke-linecap="round" />
+          <text x="140" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#BE123C">Kurang panjang! 😢</text>
+        `;
+        statusText.textContent = 'Yah, pita merah muda terlalu pendek untuk mengikat kotak!';
+        fb.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-300');
+        fb.innerHTML = '❌ <strong>Terlalu pendek!</strong> Ujung pita merah muda tidak bisa bertemu di atas tutup kotak untuk diikat.';
+      } else {
+        playTone('success');
+        // Pita cukup mengikat dan membentuk simpul kupu-kupu cantik
+        layer.innerHTML = `
+          <rect x="131" y="68" width="18" height="99" fill="#9333EA" />
+          <path d="M140 68 C115 42, 92 60, 128 68" fill="#A855F7" stroke="#6B21A8" stroke-width="2.5" />
+          <path d="M140 68 C165 42, 188 60, 152 68" fill="#A855F7" stroke="#6B21A8" stroke-width="2.5" />
+          <circle cx="140" cy="68" r="7" fill="#7E22CE" />
+          <text x="140" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#15803D">Pas & rapi! 🎀</text>
+        `;
+        statusText.textContent = 'Hore! Pita ungu cukup panjang untuk mengikat kotak kue!';
+        fb.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-300');
+        fb.innerHTML = '🎉 <strong>Tepat sekali!</strong> Pita ungu lebih panjang sehingga dapat melingkari kotak kue dan diikat dengan rapi.';
+      }
+    }
+
+    /* =====================================================================
+       4. HALAMAN 2: PERMAINAN "KUMPULKAN PENSILNYA"
+       ===================================================================== */
+    const gameMissions = [
+      {
+        title: 'Klik pensil yang PALING PANJANG!',
+        type: 'single',
+        object: 'pencil',
+        items: [
+          { id: 'a', name: 'Pensil Ani', len: 52, color: '#EF4444', accent: '#F87171' },
+          { id: 'b', name: 'Pensil Budi', len: 88, color: '#2563EB', accent: '#60A5FA' },
+          { id: 'c', name: 'Pensil Cici', len: 40, color: '#16A34A', accent: '#4ADE80' },
+          { id: 'd', name: 'Pensil Dodi', len: 68, color: '#D97706', accent: '#FBBF24' }
+        ],
+        correct: ['b'],
+        explanation: 'Pensil Budi (Biru) ujung kanannya paling jauh dari garis awal, jadi ia yang PALING PANJANG!'
+      },
+      {
+        title: 'Klik pensil yang PALING PENDEK!',
+        type: 'single',
+        object: 'pencil',
+        items: [
+          { id: 'a', name: 'Pensil Edo', len: 74, color: '#9333EA', accent: '#C084FC' },
+          { id: 'b', name: 'Pensil Fina', len: 62, color: '#EC4899', accent: '#F472B6' },
+          { id: 'c', name: 'Pensil Gani', len: 34, color: '#0D9488', accent: '#2DD4BF' },
+          { id: 'd', name: 'Pensil Hana', len: 82, color: '#EA580C', accent: '#FB923C' }
+        ],
+        correct: ['c'],
+        explanation: 'Pensil Gani (Hijau Toska) paling dekat dengan garis awal, jadi ia yang PALING PENDEK!'
+      },
+      {
+        title: 'Klik 2 pensil yang SAMA PANJANG!',
+        type: 'pair',
+        object: 'pencil',
+        items: [
+          { id: 'a', name: 'Pensil Ina', len: 64, color: '#E11D48', accent: '#FB7185' },
+          { id: 'b', name: 'Pensil Joko', len: 85, color: '#4F46E5', accent: '#818CF8' },
+          { id: 'c', name: 'Pensil Kiki', len: 45, color: '#CA8A04', accent: '#FACC15' },
+          { id: 'd', name: 'Pensil Lala', len: 64, color: '#059669', accent: '#34D399' }
+        ],
+        correct: ['a', 'd'],
+        explanation: 'Pensil Ina dan Pensil Lala ujung kirinya sejajar dan ujung kanannya berakhir tepat di garis yang sama!'
+      },
+      {
+        title: 'Sekarang pakai benda lain di kelas! Klik penggaris yang PALING PANJANG!',
+        type: 'single',
+        object: 'ruler',
+        items: [
+          { id: 'a', name: 'Penggaris Merah', len: 48, color: '#DC2626', accent: '#991B1B' },
+          { id: 'b', name: 'Penggaris Kuning', len: 70, color: '#D97706', accent: '#92400E' },
+          { id: 'c', name: 'Penggaris Biru', len: 90, color: '#0284C7', accent: '#075985' },
+          { id: 'd', name: 'Penggaris Hijau', len: 58, color: '#16A34A', accent: '#166534' }
+        ],
+        correct: ['c'],
+        explanation: 'Hebat! Penggaris Biru paling panjang. Kamu bisa membandingkan berbagai benda di kelas!'
+      }
+    ];
+
+    let currentMissionIdx = 0;
+    let gameSelected = [];
+    let gameSolved = [false, false, false, false];
+    let showGuideLine = false;
+
+    function loadGameMission(idx) {
+      currentMissionIdx = idx;
+      gameSelected = [];
+      const m = gameMissions[idx];
+
+      document.getElementById('game-progress-badge').textContent = `Misi ${idx + 1} / ${gameMissions.length}`;
+      document.getElementById('game-instruction').textContent = m.title;
+      document.getElementById('game-select-hint').textContent = m.type === 'pair' ? 'Pilih 2 benda yang sama panjang' : 'Klik 1 benda yang tepat';
+
+      const fb = document.getElementById('game-feedback');
+      fb.classList.add('hidden');
+      document.getElementById('btn-game-next').classList.add('hidden');
+
+      renderGameItems();
+      updateMissionDots();
+    }
+
+    function updateMissionDots() {
+      document.querySelectorAll('.mission-dot').forEach(btn => {
+        const i = parseInt(btn.dataset.missionDot, 10);
+        if (i === currentMissionIdx) {
+          btn.className = 'mission-dot px-3 py-2 rounded-xl text-xs font-extrabold border-2 bg-amber-500 text-white border-amber-600';
+        } else if (gameSolved[i]) {
+          btn.className = 'mission-dot px-3 py-2 rounded-xl text-xs font-extrabold border-2 bg-emerald-100 text-emerald-800 border-emerald-300';
+          btn.textContent = `✓ Misi ${i + 1}`;
+        } else {
+          btn.className = 'mission-dot px-3 py-2 rounded-xl text-xs font-extrabold border-2 bg-white text-slate-600 border-slate-200';
+          btn.textContent = `Misi ${i + 1}`;
+        }
+      });
+    }
+
+    function renderGameItems() {
+      const m = gameMissions[currentMissionIdx];
+      const container = document.getElementById('game-items-container');
+      let html = `<div class="absolute top-0 bottom-0 left-1 w-1 bg-red-400 rounded-full z-10"></div>`;
+
+      // Garis bantu vertikal opsional pada target
+      if (showGuideLine) {
+        const targetLen = m.items.find(it => it.id === m.correct[0]).len;
+        html += `<div class="absolute top-0 bottom-0 border-r-2 border-dashed border-amber-500 pointer-events-none z-10" style="left: calc(${targetLen}% + 12px);"></div>`;
+      }
+
+      m.items.forEach(item => {
+        const isPicked = gameSelected.includes(item.id);
+        const ringClass = isPicked ? 'ring-4 ring-amber-400 bg-amber-50' : 'bg-white hover:bg-slate-50';
+        html += `
+          <button onclick="selectGameItem('${item.id}')" class="w-full text-left p-2.5 rounded-2xl border-2 border-slate-200 ${ringClass} transition block">
+            <div class="text-xs font-extrabold text-slate-600 mb-1 flex items-center justify-between">
+              <span>${item.name}</span>
+              ${isPicked ? '<span class="text-amber-700">⭐ Dipilih</span>' : ''}
+            </div>
+            <div style="width: ${item.len}%;" class="transition-all">
+              ${renderHorizontalObject(m.object, item.color, item.accent, item.name)}
+            </div>
+          </button>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function toggleGameGuideLine() {
+      showGuideLine = !showGuideLine;
+      playTone('click');
+      const btn = document.getElementById('btn-game-guide');
+      btn.textContent = showGuideLine ? '📏 Sembunyikan Garis Bantu' : '📏 Tampilkan Garis Bantu';
+      renderGameItems();
+    }
+
+    function selectGameItem(id) {
+      const m = gameMissions[currentMissionIdx];
+      const fb = document.getElementById('game-feedback');
+
+      if (m.type === 'single') {
+        gameSelected = [id];
+        renderGameItems();
+        if (m.correct.includes(id)) {
+          showGameFeedback(true, `🎉 <strong>Benar sekali!</strong> ${m.explanation}`);
+          gameSolved[currentMissionIdx] = true;
+          updateMissionDots();
+        } else {
+          showGameFeedback(false, '🔎 Belum tepat, yuk coba amati lagi ujung kanannya ya! Kamu bisa tekan "Tampilkan Garis Bantu" jika perlu.');
+        }
+      } else {
+        // Mode pilih 2 benda yang sama panjang
+        if (gameSelected.includes(id)) {
+          gameSelected = gameSelected.filter(x => x !== id);
+          playTone('click');
+          renderGameItems();
+          return;
+        }
+        if (gameSelected.length >= 2) {
+          gameSelected = [id];
+        } else {
+          gameSelected.push(id);
+        }
+        renderGameItems();
+
+        if (gameSelected.length === 1) {
+          playTone('click');
+          fb.className = 'rounded-2xl p-4 text-sm sm:text-base font-bold bg-sky-50 text-sky-800 border-2 border-sky-200';
+          fb.innerHTML = '👍 Bagus! Sekarang pilih <strong>1 pensil lagi</strong> yang panjangnya sama!';
+        } else if (gameSelected.length === 2) {
+          const allMatch = m.correct.every(c => gameSelected.includes(c));
+          if (allMatch) {
+            showGameFeedback(true, `🎉 <strong>Luar biasa!</strong> ${m.explanation}`);
+            gameSolved[currentMissionIdx] = true;
+            updateMissionDots();
+          } else {
+            showGameFeedback(false, '🔎 Kedua pensil yang dipilih masih berbeda panjangnya. Coba klik dua pensil lain yang ujung kanannya sejajar!');
+          }
+        }
+      }
+    }
+
+    function showGameFeedback(isCorrect, message) {
+      const fb = document.getElementById('game-feedback');
+      const nextBtn = document.getElementById('btn-game-next');
+      fb.classList.remove('hidden', 'shake-gentle', 'pop-celebrate');
+      void fb.offsetWidth; // reset animasi
+
+      if (isCorrect) {
+        playTone('success');
+        fb.className = 'rounded-2xl p-4 text-sm sm:text-base font-bold bg-emerald-50 text-emerald-800 border-2 border-emerald-300 pop-celebrate';
+        fb.innerHTML = message;
+        if (currentMissionIdx < gameMissions.length - 1) {
+          nextBtn.textContent = 'Misi Berikutnya ➡️';
+          nextBtn.classList.remove('hidden');
+        } else {
+          nextBtn.textContent = 'Lanjut ke Cerita Kring! 🚲';
+          nextBtn.classList.remove('hidden');
+        }
+      } else {
+        playTone('tryagain');
+        fb.className = 'rounded-2xl p-4 text-sm sm:text-base font-bold bg-rose-50 text-rose-800 border-2 border-rose-300 shake-gentle';
+        fb.innerHTML = message;
+        nextBtn.classList.add('hidden');
+      }
+    }
+
+    function nextGameMission() {
+      if (currentMissionIdx < gameMissions.length - 1) {
+        loadGameMission(currentMissionIdx + 1);
+        playTone('click');
+      } else {
+        navigateTo('story');
+      }
+    }
+
+    /* =====================================================================
+       5. HALAMAN 3: CERITA KRING! KRING! (IBU BERUANG)
+       ===================================================================== */
+    const storyBikes = {
+      flamingo: {
+        title: 'Sepeda Flamingo 🦩',
+        desc: '"Oooh... terlalu tipis!" Rangka dan tempat duduknya terlalu sempit untuk badan Ibu Beruang.',
+        verdict: '❌ Terlalu Tipis',
+        verdictClass: 'bg-rose-100 text-rose-800',
+        isFit: false,
+        svg: `
+          <g transform="translate(215, 92)">
+            <circle cx="26" cy="80" r="19" fill="none" stroke="#64748B" stroke-width="3" />
+            <circle cx="96" cy="80" r="19" fill="none" stroke="#64748B" stroke-width="3" />
+            <path d="M26 80 L48 25 L82 25 L96 80" fill="none" stroke="#EC4899" stroke-width="3" />
+            <line x1="42" y1="22" x2="54" y2="22" stroke="#9D174D" stroke-width="4" />
+            <path d="M82 25 L82 6 L94 6" fill="none" stroke="#9D174D" stroke-width="3" />
+          </g>`
+      },
+      jerapah: {
+        title: 'Sepeda Jerapah 🦒',
+        desc: '"Terlalu TIIINGGIIII...!" Setangnya tinggi sekali, tangan Ibu Beruang tidak sampai memegang setang!',
+        verdict: '❌ Terlalu Tinggi',
+        verdictClass: 'bg-rose-100 text-rose-800',
+        isFit: false,
+        svg: `
+          <g transform="translate(205, 16)">
+            <circle cx="32" cy="154" r="22" fill="none" stroke="#475569" stroke-width="5" />
+            <circle cx="118" cy="154" r="22" fill="none" stroke="#475569" stroke-width="5" />
+            <path d="M32 154 L56 64 L106 64 L118 154 M56 64 L56 154" fill="none" stroke="#16A34A" stroke-width="5" />
+            <line x1="106" y1="64" x2="106" y2="12" stroke="#15803D" stroke-width="5" />
+            <line x1="94" y1="12" x2="118" y2="12" stroke="#1E293B" stroke-width="5" stroke-linecap="round" />
+            <line x1="46" y1="58" x2="68" y2="58" stroke="#1E293B" stroke-width="5" stroke-linecap="round" />
+          </g>`
+      },
+      gajah: {
+        title: 'Sepeda Gajah 🐘',
+        desc: '"Wah! TERLALU BESAR!" Sepeda Gajah sangat besar dan sangat panjang, kaki Ibu Beruang tidak sampai ke pedal!',
+        verdict: '❌ Terlalu Besar & Panjang',
+        verdictClass: 'bg-rose-100 text-rose-800',
+        isFit: false,
+        svg: `
+          <g transform="translate(158, 56)">
+            <circle cx="44" cy="100" r="36" fill="none" stroke="#475569" stroke-width="8" />
+            <circle cx="216" cy="100" r="36" fill="none" stroke="#475569" stroke-width="8" />
+            <path d="M44 100 L96 42 L182 42 L216 100 M96 42 L126 100 L44 100" fill="none" stroke="#C2410C" stroke-width="9" stroke-linecap="round" />
+            <line x1="80" y1="32" x2="116" y2="32" stroke="#1E293B" stroke-width="8" stroke-linecap="round" />
+            <path d="M182 42 L188 18 L210 18" fill="none" stroke="#1E293B" stroke-width="7" stroke-linecap="round" />
+          </g>`
+      },
+      mantel: {
+        title: 'Sepeda Mantel Emas 🦡',
+        desc: '"Ih, terlalu kecil!" Sepeda ini pendek sekali untuk Ibu Beruang.',
+        verdict: '❌ Terlalu Kecil',
+        verdictClass: 'bg-rose-100 text-rose-800',
+        isFit: false,
+        svg: `
+          <g transform="translate(230, 146)">
+            <circle cx="18" cy="32" r="13" fill="none" stroke="#475569" stroke-width="4" />
+            <circle cx="68" cy="32" r="13" fill="none" stroke="#475569" stroke-width="4" />
+            <path d="M18 32 L34 15 L58 15 L68 32" fill="none" stroke="#3B82F6" stroke-width="4" />
+            <line x1="28" y1="12" x2="40" y2="12" stroke="#1E293B" stroke-width="4" />
+            <path d="M58 15 L60 5 L68 5" fill="none" stroke="#1E293B" stroke-width="3" />
+          </g>`
+      },
+      tarsius: {
+        title: 'Sepeda Tarsius 🐒',
+        desc: '"Wah, Tarsius... ini LEBIH KECIL lagi!" Sangat mungil seperti mainan bagi Ibu Beruang!',
+        verdict: '❌ Paling Kecil',
+        verdictClass: 'bg-rose-100 text-rose-800',
+        isFit: false,
+        svg: `
+          <g transform="translate(248, 168)">
+            <circle cx="10" cy="16" r="8" fill="none" stroke="#475569" stroke-width="3" />
+            <circle cx="40" cy="16" r="8" fill="none" stroke="#475569" stroke-width="3" />
+            <path d="M10 16 L20 6 L34 6 L40 16" fill="none" stroke="#EA580C" stroke-width="3" />
+          </g>`
+      },
+      orangutan: {
+        title: 'Sepeda Orangutan 🦧',
+        desc: '"Sepedamu PAS, Orangutan! HORE, IBU BISA!" Panjang dan tinggi sepedanya cocok sekali dengan badan Ibu Beruang!',
+        verdict: '🎉 PAS & COCOK!',
+        verdictClass: 'bg-emerald-500 text-white',
+        isFit: true,
+        svg: `
+          <g transform="translate(185, 96)">
+            <circle cx="34" cy="72" r="24" fill="none" stroke="#475569" stroke-width="6" />
+            <circle cx="144" cy="72" r="24" fill="none" stroke="#475569" stroke-width="6" />
+            <path d="M34 72 L70 32 L126 32 L144 72 M70 32 L86 72 L34 72" fill="none" stroke="#DC2626" stroke-width="6" stroke-linecap="round" />
+            <line x1="60" y1="25" x2="82" y2="25" stroke="#1E293B" stroke-width="6" stroke-linecap="round" />
+            <path d="M126 32 L130 14 L146 14" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round" />
+            <text x="88" y="4" text-anchor="middle" font-size="16" font-weight="800" fill="#15803D">KRING! KRING! ✨</text>
+          </g>`
+      }
+    };
+
+    const triedBikes = new Set();
+
+    function selectStoryBike(key) {
+      const b = storyBikes[key];
+      triedBikes.add(key);
+      document.getElementById('story-tried-count').textContent = triedBikes.size;
+
+      document.getElementById('story-bike-layer').innerHTML = b.svg;
+      document.getElementById('story-bike-title').textContent = b.title;
+      document.getElementById('story-bike-desc').textContent = b.desc;
+
+      const verdictEl = document.getElementById('story-bike-verdict');
+      verdictEl.textContent = b.verdict;
+      verdictEl.className = `inline-block px-3 py-1 rounded-xl text-xs font-extrabold ${b.verdictClass}`;
+
+      document.querySelectorAll('.story-bike-btn').forEach(btn => {
+        const isCurrent = btn.dataset.bike === key;
+        const isTried = triedBikes.has(btn.dataset.bike);
+        if (isCurrent) {
+          btn.className = 'story-bike-btn p-3 rounded-2xl border-2 border-orange-500 bg-orange-50 text-center transition ring-2 ring-orange-300';
+        } else if (isTried) {
+          btn.className = 'story-bike-btn p-3 rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 text-center transition';
+        } else {
+          btn.className = 'story-bike-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-orange-300 bg-white text-center transition';
+        }
+      });
+
+      playTone(b.isFit ? 'kring' : 'click');
+    }
+
+    function updateCustomBike() {
+      const val = parseInt(document.getElementById('custom-bike-slider').value, 10);
+      const scaleMap = {
+        1: { w: 50, r: 10, label: 'Terlalu kecil seperti sepeda Tarsius!', badge: '❌ Terlalu Kecil', color: '#F59E0B', fit: false },
+        2: { w: 80, r: 15, label: 'Masih agak pendek untuk Ibu Beruang.', badge: '🤏 Masih Pendek', color: '#3B82F6', fit: false },
+        3: { w: 112, r: 24, label: 'HORE! Ukurannya PAS sekali untuk Ibu Beruang!', badge: '🎉 PAS & NYAMAN!', color: '#16A34A', fit: true },
+        4: { w: 150, r: 30, label: 'Agak terlalu panjang, susah dikayuh.', badge: '⚠️ Agak Panjang', color: '#EA580C', fit: false },
+        5: { w: 185, r: 36, label: 'Terlalu besar dan panjang seperti sepeda Gajah!', badge: '❌ Terlalu Besar', color: '#DC2626', fit: false }
+      };
+      const cfg = scaleMap[val];
+      const baseY = 192 - cfg.r;
+      const startX = 185;
+      const endX = startX + cfg.w;
+      const midTopY = baseY - cfg.r * 1.65;
+
+      document.getElementById('story-bike-layer').innerHTML = `
+        <g>
+          <circle cx="${startX}" cy="${baseY}" r="${cfg.r}" fill="none" stroke="#475569" stroke-width="5" />
+          <circle cx="${endX}" cy="${baseY}" r="${cfg.r}" fill="none" stroke="#475569" stroke-width="5" />
+          <path d="M${startX} ${baseY} L${startX + cfg.w * 0.32} ${midTopY} L${endX - cfg.w * 0.16} ${midTopY} L${endX} ${baseY}" fill="none" stroke="${cfg.color}" stroke-width="6" stroke-linecap="round" />
+          <line x1="${startX + cfg.w * 0.22}" y1="${midTopY - 6}" x2="${startX + cfg.w * 0.42}" y2="${midTopY - 6}" stroke="#1E293B" stroke-width="5" stroke-linecap="round" />
+          <path d="M${endX - cfg.w * 0.16} ${midTopY} L${endX - cfg.w * 0.12} ${midTopY - 14} L${endX} ${midTopY - 14}" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round" />
+        </g>`;
+
+      document.getElementById('story-bike-title').textContent = 'Sepeda Rancanganmu 🔧';
+      document.getElementById('story-bike-desc').textContent = cfg.label;
+
+      const verdictEl = document.getElementById('story-bike-verdict');
+      verdictEl.textContent = cfg.badge;
+      verdictEl.className = `inline-block px-3 py-1 rounded-xl text-xs font-extrabold ${cfg.fit ? 'bg-emerald-500 text-white' : 'bg-amber-100 text-amber-900'}`;
+
+      const badge = document.getElementById('custom-bike-badge');
+      badge.textContent = cfg.badge;
+      badge.className = `px-3 py-1 rounded-xl text-xs font-extrabold border ${cfg.fit ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-white text-emerald-800 border-emerald-300'}`;
+
+      playTone(cfg.fit ? 'kring' : 'click');
+    }
+
+    /* =====================================================================
+       6. HALAMAN 4: TANTANGAN / ASESMEN SUMATIF (TOTAL SKOR 100)
+       ===================================================================== */
+    const quizState = {
+      q1: null,      // benar: 'ungu' (20 poin)
+      q2: null,      // benar: 'kuda' (20 poin)
+      q3: [],        // benar: ['monyet1', 'monyet2'] (20 poin)
+      q4: []         // benar: ['Harimau', 'Rubah', 'Mantel Emas'] (40 poin)
+    };
+
+    function answerQ1(val) {
+      playTone('click');
+      quizState.q1 = val;
+      document.querySelectorAll('.q1-opt').forEach(btn => {
+        const picked = btn.dataset.q1 === val;
+        btn.className = picked
+          ? 'q1-opt p-4 rounded-2xl bg-purple-50 border-2 border-purple-500 ring-2 ring-purple-200 flex flex-col items-center justify-end transition'
+          : 'q1-opt p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 flex flex-col items-center justify-end transition';
+      });
+    }
+
+    function answerQ2(val) {
+      playTone('click');
+      quizState.q2 = val;
+      document.querySelectorAll('.q2-opt').forEach(btn => {
+        const picked = btn.dataset.q2 === val;
+        btn.className = picked
+          ? 'q2-opt p-4 rounded-2xl bg-purple-50 border-2 border-purple-500 ring-2 ring-purple-200 flex flex-col items-center transition'
+          : 'q2-opt p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 flex flex-col items-center transition';
+      });
+    }
+
+    function toggleQ3(val) {
+      playTone('click');
+      if (quizState.q3.includes(val)) {
+        quizState.q3 = quizState.q3.filter(x => x !== val);
+      } else {
+        if (quizState.q3.length >= 2) {
+          quizState.q3.shift();
+        }
+        quizState.q3.push(val);
+      }
+      document.querySelectorAll('.q3-opt').forEach(btn => {
+        const picked = quizState.q3.includes(btn.dataset.q3);
+        btn.className = picked
+          ? 'q3-opt p-3.5 rounded-2xl bg-purple-50 border-2 border-purple-500 ring-2 ring-purple-200 text-left transition'
+          : 'q3-opt p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 text-left transition';
+      });
+    }
+
+    function pickQ4Order(name) {
+      if (quizState.q4.includes(name) || quizState.q4.length >= 3) return;
+      playTone('click');
+      quizState.q4.push(name);
+      renderQ4Slots();
+    }
+
+    function clearQ4Order() {
+      playTone('click');
+      quizState.q4 = [];
+      renderQ4Slots();
+    }
+
+    function renderQ4Slots() {
+      for (let i = 0; i < 3; i++) {
+        document.getElementById('q4-slot-' + i).textContent = quizState.q4[i] || '...';
+      }
+      ['Harimau', 'Rubah', 'Mantel Emas'].forEach(nm => {
+        const btn = document.getElementById('q4-btn-' + nm);
+        if (btn) {
+          btn.disabled = quizState.q4.includes(nm);
+          btn.classList.toggle('opacity-40', quizState.q4.includes(nm));
+        }
+      });
+    }
+
+    function showQuestionFb(id, ok, text) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.className = ok
+        ? 'rounded-xl p-3 text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-300'
+        : 'rounded-xl p-3 text-sm font-bold bg-rose-50 text-rose-800 border border-rose-300';
+      el.innerHTML = text;
+    }
+
+    function submitQuiz() {
+      let score = 0;
+
+      // Cek Soal 1 (20)
+      if (quizState.q1 === 'ungu') {
+        score += 20;
+        showQuestionFb('q1-feedback', true, '✅ Benar (+20)! Pohon Ungu lebih pendek daripada Pohon Hijau.');
+      } else {
+        showQuestionFb('q1-feedback', false, '❌ Belum tepat. Yang lebih pendek adalah <strong>Pohon Ungu</strong>.');
+      }
+
+      // Cek Soal 2 (20)
+      if (quizState.q2 === 'kuda') {
+        score += 20;
+        showQuestionFb('q2-feedback', true, '✅ Benar (+20)! Sepeda Kuda lebih panjang daripada Sepeda Rubah.');
+      } else {
+        showQuestionFb('q2-feedback', false, '❌ Belum tepat. Yang lebih panjang adalah <strong>Sepeda Kuda</strong>.');
+      }
+
+      // Cek Soal 3 (20)
+      const q3Correct = quizState.q3.length === 2 && quizState.q3.includes('monyet1') && quizState.q3.includes('monyet2');
+      if (q3Correct) {
+        score += 20;
+        showQuestionFb('q3-feedback', true, '✅ Benar (+20)! Monyet A dan Monyet B memiliki ekor yang sama panjang.');
+      } else {
+        showQuestionFb('q3-feedback', false, '❌ Belum tepat. Hewan yang ekornya sama panjang adalah <strong>Monyet A</strong> dan <strong>Monyet B</strong>.');
+      }
+
+      // Cek Soal 4 (40)
+      const expected = ['Harimau', 'Rubah', 'Mantel Emas'];
+      const q4Correct = quizState.q4.length === 3 && expected.every((v, idx) => quizState.q4[idx] === v);
+      if (q4Correct) {
+        score += 40;
+        showQuestionFb('q4-feedback', true, '✅ Sempurna (+40)! Urutan dari paling panjang: Harimau, Rubah, lalu Mantel Emas.');
+      } else {
+        showQuestionFb('q4-feedback', false, '❌ Belum tepat. Sepeda paling panjang milik Harimau, urutannya: <strong>Harimau → Rubah → Mantel Emas</strong>.');
+      }
+
+      // Tampilkan Ringkasan Skor & Predikat (Rubrik Modul: Mahir / Cakap / Berkembang / Perlu Bimbingan)
+      const summary = document.getElementById('quiz-summary');
+      summary.classList.remove('hidden');
+
+      let badge = '';
+      let msg = '';
+      let styleClass = '';
+
+      if (score === 100) {
+        playTone('success');
+        badge = '🌟 Kategori: MAHIR';
+        msg = 'Luar biasa! Kamu sudah sangat pintar membandingkan dan mengurutkan panjang benda secara langsung!';
+        styleClass = 'bg-emerald-50 border-emerald-300 text-emerald-900';
+      } else if (score >= 80) {
+        playTone('success');
+        badge = '👍 Kategori: CAKAP';
+        msg = 'Hebat! Sebagian besar jawabanmu sudah benar. Periksa sedikit bagian yang keliru ya!';
+        styleClass = 'bg-sky-50 border-sky-300 text-sky-900';
+      } else if (score >= 40) {
+        playTone('tryagain');
+        badge = '🌱 Kategori: BERKEMBANG';
+        msg = 'Bagus sudah mencoba! Yuk lihat lagi penjelasan di atas lalu klik "Ulangi Soal" untuk berlatih lagi.';
+        styleClass = 'bg-amber-50 border-amber-300 text-amber-900';
+      } else {
+        playTone('tryagain');
+        badge = '💪 Kategori: PERLU BIMBINGAN';
+        msg = 'Jangan menyerah! Ayo coba kembali ke Lab Bandingkan dulu, lalu ulangi tantangan ini ya!';
+        styleClass = 'bg-rose-50 border-rose-300 text-rose-900';
+      }
+
+      summary.className = `w-full rounded-3xl p-5 border-2 text-center space-y-2 pop-celebrate ${styleClass}`;
+      summary.innerHTML = `
+        <div class="text-sm font-extrabold uppercase tracking-wide">${badge}</div>
+        <div class="text-4xl font-display font-bold">Skor: ${score} / 100</div>
+        <p class="text-sm sm:text-base font-semibold max-w-lg mx-auto">${msg}</p>
+      `;
+    }
+
+    function resetQuiz() {
+      playTone('click');
+      quizState.q1 = null;
+      quizState.q2 = null;
+      quizState.q3 = [];
+      quizState.q4 = [];
+
+      document.querySelectorAll('.q1-opt').forEach(btn => {
+        btn.className = 'q1-opt p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 flex flex-col items-center justify-end transition';
+      });
+      document.querySelectorAll('.q2-opt').forEach(btn => {
+        btn.className = 'q2-opt p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 flex flex-col items-center transition';
+      });
+      document.querySelectorAll('.q3-opt').forEach(btn => {
+        btn.className = 'q3-opt p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 text-left transition';
+      });
+
+      renderQ4Slots();
+      ['q1-feedback', 'q2-feedback', 'q3-feedback', 'q4-feedback', 'quiz-summary'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    /* =====================================================================
+       7. HALAMAN 5: REFLEKSI PAPAN POST-IT DIGITAL
+       ===================================================================== */
+    function fillPostit(color, text) {
+      playTone('click');
+      document.getElementById('input-postit-' + color).value = text;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function postReflection() {
+      const pinkVal = document.getElementById('input-postit-pink').value.trim();
+      const yellowVal = document.getElementById('input-postit-yellow').value.trim();
+      const msg = document.getElementById('reflect-msg');
+      const board = document.getElementById('postit-board');
+
+      if (!pinkVal && !yellowVal) {
+        playTone('tryagain');
+        msg.className = 'text-center text-sm font-extrabold text-amber-800 bg-amber-50 rounded-xl p-3 border border-amber-300';
+        msg.textContent = '📝 Pilih salah satu tombol cepat atau tulis dulu catatanmu di Post-it Pink atau Kuning ya!';
+        return;
+      }
+
+      playTone('success');
+      if (pinkVal) {
+        const card = document.createElement('div');
+        card.className = 'postit-note bg-pink-200 text-pink-950 p-3.5 rounded-xl rotate-1 pop-celebrate';
+        card.innerHTML = `<div class="text-[11px] font-extrabold opacity-70 mb-1">💖 Paling Menyenangkan</div><div class="text-sm font-bold">${escapeHtml(pinkVal)}</div>`;
+        board.appendChild(card);
+      }
+
+      if (yellowVal) {
+        const card = document.createElement('div');
+        card.className = 'postit-note bg-yellow-200 text-amber-950 p-3.5 rounded-xl -rotate-1 pop-celebrate';
+        card.innerHTML = `<div class="text-[11px] font-extrabold opacity-70 mb-1">💛 Catatan / Pertanyaan</div><div class="text-sm font-bold">${escapeHtml(yellowVal)}</div>`;
+        board.appendChild(card);
+      }
+
+      document.getElementById('input-postit-pink').value = '';
+      document.getElementById('input-postit-yellow').value = '';
+
+      msg.className = 'text-center text-sm font-extrabold text-emerald-800 bg-emerald-50 rounded-xl p-3 border border-emerald-300';
+      msg.textContent = '🎉 Terima kasih! Post-it refleksimu sudah menempel di papan kelas!';
+    }
+
+    /* =====================================================================
+       8. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+       ===================================================================== */
+    window.onload = function () {
+      try {
+        // Otomatis memilih Potret 9:16 pada layar ponsel dan Lanskap 16:9 pada laptop/proyektor
+        const initialMode = window.innerWidth < 640 ? 'portrait' : 'landscape';
+        setDisplayMode(initialMode, true);
+        setLabObject('pencil');
+        loadGameMission(0);
+        selectStoryBike('flamingo');
+        renderQ4Slots();
+      } catch (err) {
+        console.error('Terjadi kesalahan saat memuat aplikasi:', err);
+      }
+    };
+  </script>
+</body>
+</html>
